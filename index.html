@@ -97,6 +97,7 @@
         --radius-sm: 8px;
         --radius-md: 12px;
         --radius-lg: 14px;
+        --font-scale: 1;
         --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -663,9 +664,11 @@
       .board-empty-hint {
         position: absolute;
         inset: 0;
+        z-index: 3;
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 18px;
         pointer-events: none;
         color: var(--text-muted);
         font-size: 16px;
@@ -676,6 +679,61 @@
 
       .board-empty-hint.visible {
         opacity: 1;
+      }
+
+      .board-empty-hint.is-blank-lesson.visible {
+        pointer-events: auto;
+      }
+
+      .board-empty-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .board-empty-hint.is-blank-lesson .board-empty-card {
+        max-width: 440px;
+        padding: 24px 26px;
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
+        border: 1.5px dashed var(--border-strong);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .board-empty-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .board-empty-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .board-empty-title {
+        font-size: calc(14.5px * var(--font-scale));
+        line-height: 1.65;
+        color: var(--text-secondary);
+        font-weight: 600;
+      }
+
+      .board-empty-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 4px;
       }
 
       /* Hand-drawn entrance animations */
@@ -801,7 +859,7 @@
 
       .step-kicker {
         flex-shrink: 0;
-        font-size: 12px;
+        font-size: calc(12px * var(--font-scale));
         font-weight: 700;
         color: var(--accent);
         display: flex;
@@ -816,10 +874,10 @@
         flex: 1 1 auto;
         min-height: 0;
         margin: 0;
-        font-size: 14px;
+        font-size: calc(14px * var(--font-scale));
         line-height: 1.68;
         color: var(--text-primary);
-        max-height: 118px;
+        max-height: calc(118px * var(--font-scale));
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-width: thin;
@@ -892,7 +950,7 @@
       }
 
       .ask-callout-label {
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--font-scale));
         font-weight: 700;
         color: var(--accent);
         display: block;
@@ -901,7 +959,7 @@
 
       .ask-callout-question {
         margin: 0;
-        font-size: 14px;
+        font-size: calc(14px * var(--font-scale));
         font-weight: 600;
         line-height: 1.55;
         color: var(--text-primary);
@@ -1432,7 +1490,7 @@
       }
 
       .fv-folder-name {
-        font-size: 15px;
+        font-size: calc(15px * var(--font-scale));
         font-weight: 700;
         color: var(--text-primary);
         line-height: 1.4;
@@ -1572,7 +1630,7 @@
       }
 
       .fv-lesson-title {
-        font-size: 14.5px;
+        font-size: calc(14.5px * var(--font-scale));
         font-weight: 700;
         color: var(--text-primary);
         line-height: 1.5;
@@ -1863,7 +1921,7 @@
       }
 
       .step-item-title {
-        font-size: 13px;
+        font-size: calc(13px * var(--font-scale));
         font-weight: 600;
         color: var(--text-primary);
         white-space: nowrap;
@@ -1872,7 +1930,7 @@
       }
 
       .step-item-meta {
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--font-scale));
         color: var(--text-muted);
         white-space: nowrap;
         overflow: hidden;
@@ -1893,14 +1951,14 @@
 
       .bridge-heading {
         margin: 0;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--font-scale));
         font-weight: 700;
         color: var(--text-primary);
       }
 
       .bridge-desc {
         margin: 0;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--font-scale));
         line-height: 1.6;
         color: var(--text-secondary);
       }
@@ -2092,6 +2150,8 @@
 
       .segmented {
         display: inline-flex;
+        flex-wrap: wrap;
+        gap: 2px;
         padding: 3px;
         border-radius: 9px;
         background: var(--bg-panel-subtle);
@@ -2100,9 +2160,9 @@
 
       .seg-btn {
         height: 30px;
-        padding: 0 12px;
+        padding: 0 11px;
         border-radius: 6px;
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 600;
         color: var(--text-secondary);
         white-space: nowrap;
@@ -2112,6 +2172,13 @@
         background: var(--bg-panel);
         color: var(--text-primary);
         box-shadow: var(--shadow-sm);
+      }
+
+      .import-mode-hint {
+        margin: -2px 0 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--text-muted);
       }
 
       .feedback-box {
@@ -2371,10 +2438,124 @@
         height: 11px;
       }
 
+      /* Font Size Controls inside Settings Modal */
+      .settings-font-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 11px;
+        border: 1.5px solid var(--border);
+        background: var(--bg-panel-subtle);
+      }
+
+      .settings-font-slider-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .settings-font-step-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        flex-shrink: 0;
+        transition:
+          border-color 140ms var(--ease-out),
+          background-color 140ms var(--ease-out);
+      }
+
+      .settings-font-step-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--bg-hover);
+      }
+
+      .settings-font-step-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .settings-font-step-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .settings-font-range {
+        flex: 1;
+        min-width: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+        height: 6px;
+        margin: 0;
+      }
+
+      .settings-font-badge {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 7px;
+        padding: 2px 8px;
+      }
+
+      .settings-font-presets {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .settings-font-preset {
+        height: 32px;
+        padding: 0 6px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        transition:
+          border-color 140ms var(--ease-out),
+          background-color 140ms var(--ease-out),
+          color 140ms var(--ease-out);
+      }
+
+      .settings-font-preset:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .settings-font-preset.is-active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--accent-fg);
+      }
+
+      .settings-font-preview {
+        margin: 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--bg-panel);
+        border: 1px dashed var(--border-strong);
+        font-size: calc(14px * var(--font-scale));
+        line-height: 1.55;
+        color: var(--text-primary);
+      }
+
       @media (max-width: 440px) {
         .settings-mode-grid,
         .settings-theme-grid {
           grid-template-columns: 1fr;
+        }
+        .settings-font-presets {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
@@ -2564,9 +2745,9 @@
         }
 
         .step-say {
-          font-size: 13.3px;
+          font-size: calc(13.3px * var(--font-scale));
           line-height: 1.58;
-          max-height: 82px;
+          max-height: calc(84px * var(--font-scale));
         }
 
         .ask-callout {
@@ -2575,7 +2756,7 @@
         }
 
         .ask-callout-question {
-          font-size: 13px;
+          font-size: calc(13px * var(--font-scale));
           max-height: 44px;
         }
       }
@@ -2630,11 +2811,11 @@
         }
 
         .step-kicker {
-          font-size: 11.5px;
+          font-size: calc(11.5px * var(--font-scale));
         }
 
         .step-say {
-          font-size: 12.8px;
+          font-size: calc(12.8px * var(--font-scale));
           line-height: 1.56;
           max-height: none;
         }
@@ -2652,7 +2833,7 @@
         }
 
         .ask-callout-question {
-          font-size: 12px;
+          font-size: calc(12px * var(--font-scale));
           line-height: 1.45;
           max-height: 86px;
         }
@@ -2819,6 +3000,21 @@
           line-height: 1.55;
         }
 
+        .board-empty-hint.is-blank-lesson .board-empty-card {
+          padding: 16px 16px;
+          gap: 8px;
+        }
+
+        .board-empty-icon {
+          width: 38px;
+          height: 38px;
+        }
+
+        .board-empty-icon svg {
+          width: 19px;
+          height: 19px;
+        }
+
         .professor-deck {
           flex: 0 0 auto;
           max-height: 48dvh;
@@ -2827,13 +3023,13 @@
         }
 
         .step-kicker {
-          font-size: 11.5px;
+          font-size: calc(11.5px * var(--font-scale));
         }
 
         .step-say {
-          font-size: 13.2px;
+          font-size: calc(13.2px * var(--font-scale));
           line-height: 1.62;
-          max-height: min(22dvh, 132px);
+          max-height: min(24dvh, calc(132px * var(--font-scale)));
           padding-left: 4px;
         }
 
@@ -2850,11 +3046,11 @@
         }
 
         .ask-callout-label {
-          font-size: 11px;
+          font-size: calc(11px * var(--font-scale));
         }
 
         .ask-callout-question {
-          font-size: 12.5px;
+          font-size: calc(12.5px * var(--font-scale));
           line-height: 1.5;
           max-height: 120px;
         }
@@ -2998,9 +3194,9 @@
         }
 
         .step-say {
-          font-size: 12.6px;
+          font-size: calc(12.6px * var(--font-scale));
           line-height: 1.54;
-          max-height: 82px;
+          max-height: calc(84px * var(--font-scale));
         }
       }
 
@@ -3011,8 +3207,13 @@
         }
 
         .topbar-nav-row .btn {
-          font-size: 11px;
+          font-size: 10.5px;
           padding: 0 3px;
+          gap: 2px;
+        }
+
+        .topbar-nav-row .btn svg {
+          display: none;
         }
 
         .control-cluster-nav {
@@ -3051,9 +3252,9 @@
         }
 
         .seg-btn {
-          flex: 1;
+          flex: 1 1 auto;
           font-size: 11px;
-          padding: 0 5px;
+          padding: 0 6px;
         }
       }
     </style>
@@ -3073,6 +3274,15 @@
           </select>
 
           <div class="topbar-nav-row">
+            <button type="button" class="btn btn-secondary" id="btn-new-lesson-topbar" title="باز کردن صفحه خالی برای شروع و وارد کردن درس جدید">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+              </svg>
+              <span class="btn-label-wide">افزودن درس</span>
+              <span class="mid-only">درس جدید</span>
+            </button>
+
             <button type="button" class="btn btn-secondary btn-save-lesson" id="btn-save-lesson-topbar" title="ذخیره درس فعلی در پوشه‌ها">
               <svg id="icon-save-lesson-topbar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
@@ -3160,7 +3370,21 @@
             </div>
 
             <div class="board-empty-hint" id="board-empty-hint">
-              <span>تخته برای فصل جدید پاک شد — با «قدم قبلی» می‌توانید به حالت قبل برگردید</span>
+              <div class="board-empty-card">
+                <div class="board-empty-icon" id="board-empty-icon" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" x2="12" y1="18" y2="12"></line>
+                    <line x1="9" x2="15" y1="15" y2="15"></line>
+                  </svg>
+                </div>
+                <span class="board-empty-title" id="board-empty-text">تخته برای فصل جدید پاک شد — با «قدم قبلی» می‌توانید به حالت قبل برگردید</span>
+                <div class="board-empty-actions" id="board-empty-actions" hidden>
+                  <button type="button" class="btn btn-primary" id="btn-blank-import">وارد کردن JSON درس</button>
+                  <button type="button" class="btn btn-secondary" id="btn-blank-bridge">پل هوش مصنوعی</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -3387,6 +3611,13 @@
             </svg>
             <span>ذخیره درس فعلی</span>
           </button>
+          <button type="button" class="btn btn-secondary" id="btn-fv-new-lesson" title="باز کردن صفحه خالی برای شروع و وارد کردن درس جدید">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            <span>افزودن درس</span>
+          </button>
           <button type="button" class="btn btn-secondary" id="btn-fv-new-folder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 10v6"></path>
@@ -3467,6 +3698,7 @@
           <div class="import-mode-row">
             <div class="segmented" role="group" aria-label="نحوه وارد کردن">
               <button type="button" class="seg-btn is-active" id="mode-replace">جایگزینی کل درس</button>
+              <button type="button" class="seg-btn" id="mode-new-lesson">اضافه کردن درس جدید</button>
               <button type="button" class="seg-btn" id="mode-append">افزودن به همین تخته</button>
             </div>
             <div class="import-mode-actions">
@@ -3479,6 +3711,7 @@
               </button>
             </div>
           </div>
+          <p class="import-mode-hint" id="import-mode-hint">محتوای همین تخته با گام‌های جدید جایگزین می‌شود.</p>
 
           <label for="json-import-textarea" class="sr-only">متن JSON چت‌بات را اینجا بچسبانید</label>
           <textarea
@@ -3558,6 +3791,36 @@
                   <span class="settings-mode-sub">تخته‌سیاه شب</span>
                 </span>
               </button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-head">
+              <h3 class="settings-section-title">اندازه فونت</h3>
+              <span class="settings-font-badge tabular-nums" id="settings-font-value">۱۰۰٪</span>
+            </div>
+            <div class="settings-font-box">
+              <div class="settings-font-slider-row">
+                <button type="button" class="settings-font-step-btn" id="btn-font-dec" aria-label="کوچک‌تر کردن فونت" title="کوچک‌تر">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" x2="19" y1="12" y2="12"></line>
+                  </svg>
+                </button>
+                <input type="range" id="settings-font-range" class="settings-font-range" min="0.85" max="1.35" step="0.05" value="1" aria-label="مقیاس اندازه فونت" />
+                <button type="button" class="settings-font-step-btn" id="btn-font-inc" aria-label="بزرگ‌تر کردن فونت" title="بزرگ‌تر">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" x2="12" y1="5" y2="19"></line>
+                    <line x1="5" x2="19" y1="12" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="settings-font-presets" role="group" aria-label="اندازه‌های آماده فونت">
+                <button type="button" class="settings-font-preset" data-font-scale="0.9">کوچک</button>
+                <button type="button" class="settings-font-preset is-active" data-font-scale="1">معمولی</button>
+                <button type="button" class="settings-font-preset" data-font-scale="1.15">بزرگ</button>
+                <button type="button" class="settings-font-preset" data-font-scale="1.3">خیلی بزرگ</button>
+              </div>
+              <p class="settings-font-preview" id="settings-font-preview">پیش‌نمایش: توضیحات استاد و متن‌های روی تخته با این اندازه نمایش داده می‌شوند.</p>
             </div>
           </div>
 
@@ -4030,6 +4293,7 @@
         const state = {
           theme: localStorage.getItem('apw_theme') === 'dark' ? 'dark' : 'light',
           colorTheme: COLOR_THEMES[localStorage.getItem('apw_color_theme')] ? localStorage.getItem('apw_color_theme') : 'classic',
+          fontScale: Math.max(0.85, Math.min(1.35, parseFloat(localStorage.getItem('apw_font_scale')) || 1)),
           lessonKey: 'memory',
           lessonTitle: BUILTIN_LESSONS.memory.title,
           steps: cloneSteps(BUILTIN_LESSONS.memory.steps),
@@ -4058,7 +4322,12 @@
           btnDoneSettings: document.getElementById('btn-done-settings'),
           btnModeLight: document.getElementById('btn-mode-light'),
           btnModeDark: document.getElementById('btn-mode-dark'),
+          settingsFontValue: document.getElementById('settings-font-value'),
+          settingsFontRange: document.getElementById('settings-font-range'),
+          btnFontDec: document.getElementById('btn-font-dec'),
+          btnFontInc: document.getElementById('btn-font-inc'),
           settingsThemeGrid: document.getElementById('settings-theme-grid'),
+          btnNewLessonTopbar: document.getElementById('btn-new-lesson-topbar'),
           btnSaveLessonTopbar: document.getElementById('btn-save-lesson-topbar'),
           iconSaveLessonTopbar: document.getElementById('icon-save-lesson-topbar'),
           labelSaveLessonTopbar: document.getElementById('label-save-lesson-topbar'),
@@ -4077,6 +4346,11 @@
           layerRings: document.getElementById('layer-rings'),
           layerStrikes: document.getElementById('layer-strikes'),
           boardEmptyHint: document.getElementById('board-empty-hint'),
+          boardEmptyIcon: document.getElementById('board-empty-icon'),
+          boardEmptyText: document.getElementById('board-empty-text'),
+          boardEmptyActions: document.getElementById('board-empty-actions'),
+          btnBlankImport: document.getElementById('btn-blank-import'),
+          btnBlankBridge: document.getElementById('btn-blank-bridge'),
           zoomReadout: document.getElementById('zoom-readout'),
           btnZoomIn: document.getElementById('btn-zoom-in'),
           btnZoomOut: document.getElementById('btn-zoom-out'),
@@ -4112,6 +4386,7 @@
           fvSavedStatus: document.getElementById('fv-saved-status'),
           fvSavedStatusText: document.getElementById('fv-saved-status-text'),
           btnFvSaveCurrent: document.getElementById('btn-fv-save-current'),
+          btnFvNewLesson: document.getElementById('btn-fv-new-lesson'),
           btnFvNewFolder: document.getElementById('btn-fv-new-folder'),
           fvNewFolderLabel: document.getElementById('fv-new-folder-label'),
           btnFvClose: document.getElementById('btn-fv-close'),
@@ -4144,7 +4419,9 @@
           btnCopyAgain: document.getElementById('btn-copy-again'),
           importModal: document.getElementById('import-modal'),
           modeReplace: document.getElementById('mode-replace'),
+          modeNewLesson: document.getElementById('mode-new-lesson'),
           modeAppend: document.getElementById('mode-append'),
+          importModeHint: document.getElementById('import-mode-hint'),
           jsonImportTextarea: document.getElementById('json-import-textarea'),
           importFeedback: document.getElementById('import-feedback'),
           toast: document.getElementById('toast'),
@@ -4633,8 +4910,10 @@
         }
 
         function fitWrappedText(text, maxW, maxH, baseSize, minSize = 11.5, fontWeight = 600, lineRatio = 1.42, forceDisplay = false) {
-          let size = baseSize;
-          while (size > minSize) {
+          const boardScale = Math.max(0.88, Math.min(1.24, Number(state.fontScale) || 1));
+          const scaledMin = Math.max(9.5, Math.round(minSize * Math.min(1.12, boardScale) * 10) / 10);
+          let size = Math.max(scaledMin, Math.round(baseSize * boardScale * 10) / 10);
+          while (size > scaledMin) {
             const rawLines = buildVisualLines(text, maxW, size, fontWeight, forceDisplay);
             const measured = rawLines.map((l) => measureVisualLine(l, size, fontWeight, lineRatio, forceDisplay));
             const totalH = measured.reduce((acc, l) => acc + l.h, 0);
@@ -4644,12 +4923,12 @@
             }
             size -= 1;
           }
-          const finalRaw = buildVisualLines(text, maxW, minSize, fontWeight, forceDisplay);
-          const finalMeasured = finalRaw.map((l) => measureVisualLine(l, minSize, fontWeight, lineRatio, forceDisplay));
+          const finalRaw = buildVisualLines(text, maxW, scaledMin, fontWeight, forceDisplay);
+          const finalMeasured = finalRaw.map((l) => measureVisualLine(l, scaledMin, fontWeight, lineRatio, forceDisplay));
           return {
-            size: minSize,
+            size: scaledMin,
             lines: finalMeasured,
-            lineH: minSize * lineRatio,
+            lineH: scaledMin * lineRatio,
             totalH: finalMeasured.reduce((acc, l) => acc + l.h, 0),
             maxLineW: Math.max(0, ...finalMeasured.map((l) => l.w)),
           };
@@ -5183,7 +5462,16 @@
 
           el.boardDefs.innerHTML = '';
 
+          const isBlankLesson = state.steps.length === 0;
           el.boardEmptyHint.classList.toggle('visible', bState.isEmpty);
+          el.boardEmptyHint.classList.toggle('is-blank-lesson', isBlankLesson);
+          if (el.boardEmptyIcon) el.boardEmptyIcon.hidden = !isBlankLesson;
+          if (el.boardEmptyActions) el.boardEmptyActions.hidden = !isBlankLesson;
+          if (el.boardEmptyText) {
+            el.boardEmptyText.textContent = isBlankLesson
+              ? 'این صفحه برای درس جدید خالی است. JSON درس را وارد کنید یا از پل هوش مصنوعی پرامپت بگیرید.'
+              : 'تخته برای فصل جدید پاک شد — با «قدم قبلی» می‌توانید به حالت قبل برگردید';
+          }
 
           for (const id of bState.order) {
             const elem = bState.elements.get(id);
@@ -5520,15 +5808,16 @@
           if (arr.label) {
             const labelG = svgEl('g', { class: isNew ? 'anim-pop' : '' });
             if (isNew) labelG.style.setProperty('--anim-delay', `${baseDelay + 240}ms`);
-            const labelW = Math.max(54, measureTextWidth(arr.label, 14, 700) + 20);
-            const labelH = 28;
+            const lblSize = Math.round(14 * Math.max(0.9, Math.min(1.18, Number(state.fontScale) || 1)) * 10) / 10;
+            const labelW = Math.max(54, measureTextWidth(arr.label, lblSize, 700) + 20);
+            const labelH = Math.round(lblSize * 2);
             labelG.appendChild(
               svgEl('rect', {
                 x: midX - labelW / 2,
                 y: midY - labelH / 2,
                 width: labelW,
                 height: labelH,
-                rx: 14,
+                rx: Math.round(labelH / 2),
                 fill: scheme.pillBg,
                 stroke,
                 'stroke-width': 1.5,
@@ -5538,10 +5827,10 @@
             const rtl = isRTL(arr.label);
             const t = svgEl('text', {
               x: midX,
-              y: midY + 5,
+              y: midY + lblSize * 0.35,
               'text-anchor': 'middle',
               fill: stroke,
-              'font-size': 14,
+              'font-size': lblSize,
               'font-weight': 700,
               'font-family': 'Vazirmatn, "Plus Jakarta Sans", Tahoma, sans-serif',
               direction: rtl ? 'rtl' : 'ltr',
@@ -5834,6 +6123,25 @@
         function syncAllUI() {
           const bState = renderBoard();
           const total = state.steps.length;
+          if (total === 0) {
+            if (state.isPlaying) pauseAutoPlay();
+            el.stepKicker.textContent = `${state.lessonTitle || 'درس جدید'} · آماده وارد کردن JSON`;
+            const emptyMsg = 'صفحه خالی برای درس جدید باز است. روی «وارد کردن JSON درس» بزنید یا کد درس را اینجا بارگذاری کنید.';
+            el.stepSay.textContent = emptyMsg;
+            el.stepSay.setAttribute('dir', 'rtl');
+            el.stepSay.scrollTop = 0;
+            el.askCallout.hidden = true;
+            el.btnPrev.disabled = true;
+            el.btnNext.disabled = true;
+            el.btnPlay.disabled = true;
+            el.timelineTrack.innerHTML = '';
+            el.stepList.innerHTML = '<div style="padding:18px 12px;text-align:center;color:var(--text-muted);font-size:12.5px;">هنوز گامی اضافه نشده است.</div>';
+            el.boardSnapshotInfo.textContent = 'المان‌های فعلی روی تخته: خالی';
+            state.direction = 'jump';
+            return;
+          }
+
+          el.btnPlay.disabled = false;
           const idx = state.currentIndex;
           const step = bState.currentStep;
           const actions = getStepActions(step);
@@ -5937,6 +6245,7 @@
         }
 
         function goToStep(newIndex) {
+          if (state.steps.length === 0) return;
           const clamped = Math.max(0, Math.min(newIndex, state.steps.length - 1));
           state.direction = clamped >= state.currentIndex ? 'forward' : 'backward';
           state.currentIndex = clamped;
@@ -5948,6 +6257,7 @@
            I. AUTO-PLAY
            ------------------------------------------------------------------ */
         function startAutoPlay() {
+          if (state.steps.length === 0) return;
           if (state.currentIndex >= state.steps.length - 1) goToStep(0);
           state.isPlaying = true;
           el.labelPlay.textContent = 'توقف';
@@ -6053,6 +6363,39 @@
           }
         }
 
+        function syncFontScaleControls() {
+          const val = Math.max(0.85, Math.min(1.35, Number(state.fontScale) || 1));
+          if (el.settingsFontValue) {
+            el.settingsFontValue.textContent = `${toFaDigits(Math.round(val * 100))}٪`;
+          }
+          if (el.settingsFontRange) {
+            el.settingsFontRange.value = String(val);
+          }
+          if (el.btnFontDec) el.btnFontDec.disabled = val <= 0.855;
+          if (el.btnFontInc) el.btnFontInc.disabled = val >= 1.345;
+          document.querySelectorAll('.settings-font-preset').forEach((btn) => {
+            const target = parseFloat(btn.getAttribute('data-font-scale'));
+            const active = Math.abs(val - target) < 0.015;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+        }
+
+        function applyFontScale(scale, opts = {}) {
+          const parsed = Number(scale);
+          const next = Math.max(0.85, Math.min(1.35, Math.round((Number.isFinite(parsed) ? parsed : 1) * 20) / 20));
+          state.fontScale = next;
+          el.html.style.setProperty('--font-scale', String(next));
+          try {
+            localStorage.setItem('apw_font_scale', String(next));
+          } catch (_) {}
+          syncFontScaleControls();
+          if (!opts.silentBoard) {
+            state.direction = 'jump';
+            renderBoard();
+          }
+        }
+
         function applyTheme(theme) {
           state.theme = theme === 'dark' ? 'dark' : 'light';
           el.html.classList.toggle('dark', state.theme === 'dark');
@@ -6068,6 +6411,7 @@
         function openSettingsModal() {
           closeDrawer();
           syncThemeModeControls();
+          syncFontScaleControls();
           renderSettingsThemes();
           if (el.settingsModal) el.settingsModal.classList.add('is-open');
         }
@@ -6124,6 +6468,7 @@
         let panLastY = 0;
 
         el.boardViewport.addEventListener('pointerdown', (e) => {
+          if (e.target && typeof e.target.closest === 'function' && e.target.closest('button, a, input, textarea, select, .board-empty-card')) return;
           if (e.pointerType === 'touch' && state.zoom <= 1.01) return;
           isPanning = true;
           panLastX = e.clientX;
@@ -6313,6 +6658,10 @@
         }
 
         async function exportSVG() {
+          if (state.steps.length === 0) {
+            showToast('تخته خالی است — ابتدا یک درس وارد کنید');
+            return;
+          }
           const fontInfo = await ensureVazirmatnEmbedCss();
           const svgStr = buildStandaloneSvgString(fontInfo.css);
           const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
@@ -6321,6 +6670,10 @@
         }
 
         async function exportPNG() {
+          if (state.steps.length === 0) {
+            showToast('تخته خالی است — ابتدا یک درس وارد کنید');
+            return;
+          }
           const fontInfo = await ensureVazirmatnEmbedCss();
           const svgStr = buildStandaloneSvgString(fontInfo.css);
           const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
@@ -6363,6 +6716,10 @@
         }
 
         function exportBackupJSON() {
+          if (state.steps.length === 0) {
+            showToast('تخته خالی است — ابتدا یک درس وارد کنید');
+            return;
+          }
           const backupData = {
             version: 1,
             type: 'ai-professor-whiteboard-backup',
@@ -6771,6 +7128,7 @@ ${boardJson}
         ];
         const libUi = {
           currentFolderId: null, // null = root showing top-level folders
+          preferredSaveFolderId: null,
           modal: null, // { mode: 'createFolder'|'renameFolder'|'moveFolder'|'deleteFolder'|'renameLesson'|'moveLesson'|'deleteLesson'|'saveLesson', targetId?: string }
         };
 
@@ -6968,7 +7326,7 @@ ${boardJson}
         }
 
         function persistActiveLesson() {
-          if (!state.activeLessonId || !library) return;
+          if (!state.activeLessonId || !library || state.steps.length === 0) return;
           const active = library.lessons.find((l) => l.id === state.activeLessonId);
           if (!active) return;
           active.title = state.lessonTitle || active.title;
@@ -6988,6 +7346,16 @@ ${boardJson}
         function syncLessonSelect() {
           const prevVal = state.activeLessonId ? `saved:${state.activeLessonId}` : state.lessonKey;
           el.lessonSelect.innerHTML = '';
+
+          if (state.lessonKey === '__blank__' && !state.activeLessonId && state.steps.length === 0) {
+            const gBlank = document.createElement('optgroup');
+            gBlank.label = 'درس جدید (خالی)';
+            const opt = document.createElement('option');
+            opt.value = '__blank__';
+            opt.textContent = `${state.lessonTitle || 'درس جدید'} (آماده ورود JSON)`;
+            gBlank.appendChild(opt);
+            el.lessonSelect.appendChild(gBlank);
+          }
 
           // Temporary unsaved group is ONLY shown if current board is NOT yet saved in any folder
           if (restoredBackup && !state.activeLessonId) {
@@ -7164,6 +7532,11 @@ ${boardJson}
             el.btnFvModalConfirm.className = 'btn btn-danger';
             el.btnFvModalConfirm.textContent = 'حذف درس';
           } else if (mode === 'saveLesson') {
+            if (state.steps.length === 0) {
+              closeFvModal();
+              showToast('ابتدا با «وارد کردن JSON» محتوای درس را بارگذاری کنید');
+              return;
+            }
             if (state.activeLessonId) {
               closeFvModal();
               return;
@@ -7178,6 +7551,8 @@ ${boardJson}
             populateFolderSelectOptions(el.fvModalSelect, opts);
             if (activeFolder) {
               el.fvModalSelect.value = activeFolder.id;
+            } else if (libUi.preferredSaveFolderId && library.folders.some((f) => f.id === libUi.preferredSaveFolderId)) {
+              el.fvModalSelect.value = libUi.preferredSaveFolderId;
             }
             el.fvModalSelectWrap.hidden = false;
             el.btnFvModalConfirm.textContent = 'ذخیره در پوشه';
@@ -7320,6 +7695,7 @@ ${boardJson}
             restoredBackup = null;
             touchRecentLesson('saved', newLesson.id);
             libUi.currentFolderId = folderId;
+            libUi.preferredSaveFolderId = null;
             saveLibrary();
             syncLessonSelect();
             closeFvModal();
@@ -7522,6 +7898,7 @@ ${boardJson}
           persistActiveLesson();
           pauseAutoPlay();
           restoredBackup = null;
+          libUi.preferredSaveFolderId = null;
           state.activeLessonId = null;
           library.activeLessonId = null;
           touchRecentLesson('builtin', key);
@@ -7581,7 +7958,7 @@ ${boardJson}
               : 'ذخیره خودکار فعال';
           } else {
             el.fvSavedStatus.hidden = true;
-            el.btnFvSaveCurrent.hidden = false;
+            el.btnFvSaveCurrent.hidden = state.steps.length === 0;
           }
 
           el.btnFvNewFolder.hidden = false;
@@ -7707,7 +8084,7 @@ ${boardJson}
               : 'می‌توانید درس جدید روی تخته را همین‌جا ذخیره کنید یا یک زیرپوشه بسازید.';
             const actionsRow = document.createElement('div');
             actionsRow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center;';
-            if (!activeLesson) {
+            if (!activeLesson && state.steps.length > 0) {
               const saveBtn = document.createElement('button');
               saveBtn.type = 'button';
               saveBtn.className = 'btn btn-primary';
@@ -7715,9 +8092,15 @@ ${boardJson}
               saveBtn.addEventListener('click', () => openFvModal('saveLesson'));
               actionsRow.appendChild(saveBtn);
             }
+            const addLessonBtn = document.createElement('button');
+            addLessonBtn.type = 'button';
+            addLessonBtn.className = activeLesson || state.steps.length === 0 ? 'btn btn-primary' : 'btn btn-secondary';
+            addLessonBtn.textContent = 'افزودن درس جدید در این پوشه';
+            addLessonBtn.addEventListener('click', () => startNewBlankLesson(activeFolder.id));
+            actionsRow.appendChild(addLessonBtn);
             const subBtn = document.createElement('button');
             subBtn.type = 'button';
-            subBtn.className = activeLesson ? 'btn btn-primary' : 'btn btn-secondary';
+            subBtn.className = 'btn btn-secondary';
             subBtn.textContent = 'ساخت زیرپوشه جدید';
             subBtn.addEventListener('click', () => openFvModal('createFolder'));
             actionsRow.appendChild(subBtn);
@@ -7879,6 +8262,7 @@ ${boardJson}
           persistActiveLesson();
           pauseAutoPlay();
           restoredBackup = null;
+          libUi.preferredSaveFolderId = null;
           state.activeLessonId = target.id;
           library.activeLessonId = target.id;
           state.lessonKey = `saved:${target.id}`;
@@ -7897,6 +8281,31 @@ ${boardJson}
           closeFoldersView();
           closeDrawer();
           showToast('درس بارگذاری شد');
+        }
+
+        function startNewBlankLesson(targetFolderId = null) {
+          persistActiveLesson();
+          pauseAutoPlay();
+          restoredBackup = null;
+          state.activeLessonId = null;
+          library.activeLessonId = null;
+          saveLibrary();
+          libUi.preferredSaveFolderId =
+            targetFolderId && library.folders.some((f) => f.id === targetFolderId)
+              ? targetFolderId
+              : null;
+          state.lessonKey = '__blank__';
+          state.lessonTitle = 'درس جدید';
+          state.steps = [];
+          state.currentIndex = 0;
+          state.direction = 'jump';
+          resetView();
+          syncLessonSelect();
+          syncLibraryUI();
+          syncAllUI();
+          closeFoldersView();
+          closeDrawer();
+          showToast('صفحه خالی برای درس جدید باز شد');
         }
 
         function exportLibraryJSON() {
@@ -8015,7 +8424,8 @@ ${boardJson}
         }
 
         function openImportModal(defaultMode = null) {
-          if (defaultMode) setImportMode(defaultMode);
+          const chosenMode = defaultMode || (state.lessonKey === '__blank__' || state.steps.length === 0 ? 'new' : state.importMode);
+          setImportMode(chosenMode);
           el.importFeedback.className = 'feedback-box';
           el.importFeedback.textContent = '';
           el.importModal.classList.add('is-open');
@@ -8027,9 +8437,21 @@ ${boardJson}
         }
 
         function setImportMode(mode) {
-          state.importMode = mode === 'append' ? 'append' : 'replace';
+          state.importMode = mode === 'append' ? 'append' : mode === 'new' ? 'new' : 'replace';
           el.modeReplace.classList.toggle('is-active', state.importMode === 'replace');
+          if (el.modeNewLesson) el.modeNewLesson.classList.toggle('is-active', state.importMode === 'new');
           el.modeAppend.classList.toggle('is-active', state.importMode === 'append');
+          if (el.importModeHint) {
+            if (state.importMode === 'new') {
+              el.importModeHint.textContent = 'یک درس جدید و مستقل باز می‌شود و درس فعلی بدون تغییر باقی می‌ماند.';
+            } else if (state.importMode === 'append') {
+              el.importModeHint.textContent = 'گام‌های جدید به انتهای همین تخته اضافه می‌شوند.';
+            } else {
+              el.importModeHint.textContent = state.activeLessonId
+                ? `محتوای درس فعلی («${state.lessonTitle || 'بدون عنوان'}») جایگزین و در پوشه‌اش ذخیره می‌شود.`
+                : 'محتوای همین درس با گام‌های جدید جایگزین می‌شود.';
+            }
+          }
         }
 
         function registerBackupOption(title, stepCount, isUnsavedImport = false) {
@@ -8054,14 +8476,21 @@ ${boardJson}
               state.steps = [...state.steps, ...steps];
               state.direction = 'forward';
               state.currentIndex = firstNewIdx;
+              if (!state.activeLessonId && firstNewIdx === 0) {
+                const resolvedTitle = title || 'درس واردشده';
+                state.lessonTitle = resolvedTitle;
+                state.lessonKey = isBackup ? '__backup__' : '__imported__';
+                registerBackupOption(resolvedTitle, state.steps.length, !isBackup);
+              }
               persistActiveLesson();
               syncAllUI();
+              syncLibraryUI();
               el.importFeedback.className = 'feedback-box is-success';
               el.importFeedback.textContent = `${toFaDigits(steps.length)} قدم جدید به همین تخته اضافه شد.`;
               showToast(`${toFaDigits(steps.length)} قدم به تخته اضافه شد`);
-            } else {
+            } else if (state.importMode === 'new') {
               persistActiveLesson();
-              const resolvedTitle = title || 'درس واردشده';
+              const resolvedTitle = title || 'درس جدید';
               state.activeLessonId = null;
               library.activeLessonId = null;
               saveLibrary();
@@ -8077,9 +8506,49 @@ ${boardJson}
               syncLibraryUI();
               el.importFeedback.className = 'feedback-box is-success';
               el.importFeedback.textContent = isBackup
-                ? `فایل پشتیبان با ${toFaDigits(steps.length)} گام بازیابی شد.`
-                : `${toFaDigits(steps.length)} قدم با موفقیت بارگذاری شد.`;
-              showToast(isBackup ? 'فایل پشتیبان بازیابی شد' : `${toFaDigits(steps.length)} قدم بارگذاری شد`);
+                ? `فایل پشتیبان به‌عنوان درس جدید با ${toFaDigits(steps.length)} گام باز شد.`
+                : `درس جدید با ${toFaDigits(steps.length)} گام ایجاد و نمایش داده شد.`;
+              showToast(`درس جدید با ${toFaDigits(steps.length)} گام باز شد`);
+            } else {
+              // 'replace': writes directly inside the currently open lesson itself
+              if (state.activeLessonId) {
+                const currentSaved = library.lessons.find((l) => l.id === state.activeLessonId);
+                const resolvedTitle = title || currentSaved?.title || state.lessonTitle || 'درس واردشده';
+                state.steps = steps;
+                state.lessonTitle = resolvedTitle;
+                state.currentIndex = isBackup ? currentIndex : 0;
+                state.direction = isBackup ? 'jump' : 'forward';
+                if (isBackup && theme) applyTheme(theme);
+                restoredBackup = null;
+                persistActiveLesson();
+                resetView();
+                syncLessonSelect();
+                syncAllUI();
+                syncLibraryUI();
+                el.importFeedback.className = 'feedback-box is-success';
+                el.importFeedback.textContent = `کل درس «${resolvedTitle}» با ${toFaDigits(steps.length)} گام جایگزین و ذخیره شد.`;
+                showToast(`محتوای درس فعلی جایگزین شد (${toFaDigits(steps.length)} گام)`);
+              } else {
+                const resolvedTitle =
+                  title ||
+                  (state.lessonKey === '__blank__' ? 'درس واردشده' : state.lessonTitle) ||
+                  'درس واردشده';
+                state.steps = steps;
+                state.lessonTitle = resolvedTitle;
+                state.currentIndex = isBackup ? currentIndex : 0;
+                state.direction = isBackup ? 'jump' : 'forward';
+                state.lessonKey = isBackup ? '__backup__' : '__imported__';
+                if (isBackup && theme) applyTheme(theme);
+                registerBackupOption(resolvedTitle, steps.length, !isBackup);
+                resetView();
+                syncAllUI();
+                syncLibraryUI();
+                el.importFeedback.className = 'feedback-box is-success';
+                el.importFeedback.textContent = isBackup
+                  ? `فایل پشتیبان با ${toFaDigits(steps.length)} گام جایگزین شد.`
+                  : `${toFaDigits(steps.length)} گام در همین درس جایگزین شد.`;
+                showToast(`${toFaDigits(steps.length)} گام جایگزین شد`);
+              }
             }
             setTimeout(() => {
               closeImportModal();
@@ -8104,6 +8573,18 @@ ${boardJson}
         }
         if (el.btnModeLight) el.btnModeLight.addEventListener('click', () => applyTheme('light'));
         if (el.btnModeDark) el.btnModeDark.addEventListener('click', () => applyTheme('dark'));
+        if (el.settingsFontRange) {
+          el.settingsFontRange.addEventListener('input', () => applyFontScale(el.settingsFontRange.value));
+        }
+        if (el.btnFontDec) {
+          el.btnFontDec.addEventListener('click', () => applyFontScale((state.fontScale || 1) - 0.05));
+        }
+        if (el.btnFontInc) {
+          el.btnFontInc.addEventListener('click', () => applyFontScale((state.fontScale || 1) + 0.05));
+        }
+        document.querySelectorAll('.settings-font-preset').forEach((btn) => {
+          btn.addEventListener('click', () => applyFontScale(btn.getAttribute('data-font-scale')));
+        });
 
         el.lessonSelect.addEventListener('change', () => {
           const key = el.lessonSelect.value;
@@ -8115,6 +8596,7 @@ ${boardJson}
           if (!preset) return;
           persistActiveLesson();
           pauseAutoPlay();
+          libUi.preferredSaveFolderId = null;
           if (BUILTIN_LESSONS[key]) restoredBackup = null;
           state.activeLessonId = null;
           library.activeLessonId = null;
@@ -8131,7 +8613,21 @@ ${boardJson}
           syncAllUI();
         });
 
+        if (el.btnNewLessonTopbar) {
+          el.btnNewLessonTopbar.addEventListener('click', () => startNewBlankLesson());
+        }
+        if (el.btnBlankImport) {
+          el.btnBlankImport.addEventListener('click', () => openImportModal('new'));
+        }
+        if (el.btnBlankBridge) {
+          el.btnBlankBridge.addEventListener('click', () => openDrawer('bridge'));
+        }
+
         el.btnSaveLessonTopbar.addEventListener('click', () => {
+          if (state.steps.length === 0) {
+            showToast('ابتدا با «وارد کردن JSON» محتوای درس را بارگذاری کنید');
+            return;
+          }
           if (state.activeLessonId) {
             const activeLesson = library.lessons.find((l) => l.id === state.activeLessonId);
             if (activeLesson) {
@@ -8153,6 +8649,9 @@ ${boardJson}
         el.tabBridge.addEventListener('click', () => switchSideTab('bridge'));
 
         el.btnFvClose.addEventListener('click', closeFoldersView);
+        if (el.btnFvNewLesson) {
+          el.btnFvNewLesson.addEventListener('click', () => startNewBlankLesson(libUi.currentFolderId));
+        }
         el.btnFvNewFolder.addEventListener('click', () => openFvModal('createFolder'));
         el.btnFvSaveCurrent.addEventListener('click', () => openFvModal('saveLesson'));
         el.fvSavedStatus.addEventListener('click', () => {
@@ -8252,6 +8751,7 @@ ${boardJson}
         el.btnCopyAgain.addEventListener('click', () => revealAndCopyText(el.copyDrawerTextarea.value, 'پرامپت'));
 
         el.modeReplace.addEventListener('click', () => setImportMode('replace'));
+        if (el.modeNewLesson) el.modeNewLesson.addEventListener('click', () => setImportMode('new'));
         el.modeAppend.addEventListener('click', () => setImportMode('append'));
         document.getElementById('btn-close-import').addEventListener('click', closeImportModal);
         document.getElementById('btn-cancel-import').addEventListener('click', closeImportModal);
@@ -8371,6 +8871,7 @@ ${boardJson}
           state.currentIndex = bootLesson.currentIndex;
           state.theme = bootLesson.theme || state.theme;
         }
+        applyFontScale(state.fontScale, { silentBoard: true });
         applyColorTheme(state.colorTheme, { silentBoard: true });
         applyTheme(state.theme);
         syncLessonSelect();
