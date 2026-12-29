@@ -51,8 +51,15 @@
           typeset: false,
           ready() {
             window.MathJax.startup.defaultReady();
-            window.__apwMathJaxReady = true;
-            window.dispatchEvent(new CustomEvent('apw-mathjax-ready'));
+            const notifyReady = () => {
+              window.__apwMathJaxReady = true;
+              window.dispatchEvent(new CustomEvent('apw-mathjax-ready'));
+            };
+            if (window.MathJax.startup.promise && typeof window.MathJax.startup.promise.then === 'function') {
+              window.MathJax.startup.promise.then(notifyReady, notifyReady);
+            } else {
+              notifyReady();
+            }
           },
         },
       };
@@ -4538,8 +4545,49 @@
            ------------------------------------------------------------------ */
         const mathSvgCache = new Map();
 
+        function normalizeFormulaInput(raw) {
+          return String(raw ?? '')
+            .replace(/\x0c/g, '\\f')
+            .replace(/\x08/g, '\\b')
+            .replace(/\r(?=(?:ho|ight(?:arrow)?)\b)/g, '\\r')
+            .replace(/\n(?=(?:eq|abla|ot|u)\b)/g, '\\n');
+        }
+
+        function restoreMathControlTabs(tex) {
+          return String(tex || '').replace(/\t/g, '\\t');
+        }
+
+        function splitBareLatexLine(textStr) {
+          const texCmdRe = /\\(?:frac|dfrac|tfrac|sqrt|sum|prod|int|oint|lim|alpha|beta|gamma|delta|Delta|epsilon|varepsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|psi|omega|Omega|cdot|times|div|pm|mp|leq|le|geq|ge|neq|approx|equiv|infty|partial|nabla|vec|hat|bar|overline|underline|text|mathrm|mathbf|mathbb|left|right|rightarrow|leftarrow|to|Rightarrow|Leftrightarrow|binom|sin|cos|tan|log|ln)\b/;
+          if (!texCmdRe.test(textStr)) return null;
+          const rtlRunRe = /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[ \t]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF:،؛؟()«»\-]+)*)/g;
+          const rawLines = String(textStr || '').split(/\r?\n/);
+          const out = [];
+          rawLines.forEach((lineStr, lineIdx) => {
+            if (lineIdx > 0) {
+              out.push({ kind: 'text', text: '\n' });
+            }
+            if (!texCmdRe.test(lineStr)) {
+              if (lineStr) out.push({ kind: 'text', text: lineStr });
+              return;
+            }
+            const parts = lineStr.split(rtlRunRe).filter((p) => p && p.length > 0);
+            for (const part of parts) {
+              const restored = restoreMathControlTabs(part);
+              const tr = restored.trim();
+              if (!tr) continue;
+              if (!/[\u0600-\u06FF]/.test(tr) && (texCmdRe.test(tr) || /[\^_=+\-/{}]/.test(tr))) {
+                out.push({ kind: 'math', tex: tr, display: false });
+              } else {
+                out.push({ kind: 'text', text: part });
+              }
+            }
+          });
+          return out.some((s) => s.kind === 'math') ? out : null;
+        }
+
         function splitMathSegments(raw, forceDisplay = false) {
-          const text = String(raw ?? '');
+          const text = normalizeFormulaInput(raw);
           if (!text) return [];
           const segments = [];
           let i = 0;
@@ -4563,7 +4611,7 @@
             if (text[i] === '$' && text[i + 1] === '$') {
               const end = text.indexOf('$$', i + 2);
               if (end !== -1) {
-                const tex = text.slice(i + 2, end).trim();
+                const tex = restoreMathControlTabs(text.slice(i + 2, end)).trim();
                 if (tex) {
                   flushBuf();
                   segments.push({ kind: 'math', tex, display: true });
@@ -4576,7 +4624,7 @@
             if (text[i] === '\\' && text[i + 1] === '[') {
               const end = text.indexOf('\\]', i + 2);
               if (end !== -1) {
-                const tex = text.slice(i + 2, end).trim();
+                const tex = restoreMathControlTabs(text.slice(i + 2, end)).trim();
                 if (tex) {
                   flushBuf();
                   segments.push({ kind: 'math', tex, display: true });
@@ -4589,7 +4637,7 @@
             if (text[i] === '\\' && text[i + 1] === '(') {
               const end = text.indexOf('\\)', i + 2);
               if (end !== -1) {
-                const tex = text.slice(i + 2, end).trim();
+                const tex = restoreMathControlTabs(text.slice(i + 2, end)).trim();
                 if (tex) {
                   flushBuf();
                   segments.push({ kind: 'math', tex, display: false });
@@ -4598,8 +4646,8 @@
                 }
               }
             }
-            // Inline $ ... $ (single line, non-space after opening $)
-            if (text[i] === '$' && text[i + 1] && text[i + 1] !== '$' && !/\s/.test(text[i + 1])) {
+            // Inline $ ... $ (supports spaces inside like "$ E = mc^2 $", avoids standalone currency like "$5")
+            if (text[i] === '$' && text[i + 1] && text[i + 1] !== '$') {
               let j = i + 1;
               let found = -1;
               while (j < text.length) {
@@ -4609,7 +4657,7 @@
                   continue;
                 }
                 if (text[j] === '$') {
-                  if (j > i + 1 && !/\s/.test(text[j - 1]) && text[j + 1] !== '$') {
+                  if (j > i + 1 && text[j + 1] !== '$') {
                     found = j;
                   }
                   break;
@@ -4617,8 +4665,10 @@
                 j++;
               }
               if (found !== -1) {
-                const tex = text.slice(i + 1, found).trim();
-                if (tex) {
+                const inner = text.slice(i + 1, found);
+                const tex = restoreMathControlTabs(inner).trim();
+                const looksLikeCurrencyOnly = /^\s*\d[\d,.]*\s*$/.test(inner);
+                if (tex && !looksLikeCurrencyOnly) {
                   flushBuf();
                   segments.push({ kind: 'math', tex, display: false });
                   i = found + 1;
@@ -4632,7 +4682,12 @@
           flushBuf();
 
           if (forceDisplay && segments.length > 0 && !segments.some((s) => s.kind === 'math')) {
-            return [{ kind: 'math', tex: text.trim(), display: true }];
+            return [{ kind: 'math', tex: restoreMathControlTabs(text).trim(), display: true }];
+          }
+
+          if (!segments.some((s) => s.kind === 'math')) {
+            const bareDetected = splitBareLatexLine(text);
+            if (bareDetected) return bareDetected;
           }
           return segments;
         }
@@ -4644,8 +4699,10 @@
         function latexToUnicodeFallback(tex) {
           let s = String(tex || '').trim();
           const replacements = [
-            [/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)'],
+            [/\\(?:d|t)?frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)'],
             [/\\sqrt\{([^{}]+)\}/g, '√($1)'],
+            [/\\left\s*/g, ''],
+            [/\\right\s*/g, ''],
             [/\\alpha/g, 'α'],
             [/\\beta/g, 'β'],
             [/\\gamma/g, 'γ'],
@@ -4662,8 +4719,8 @@
             [/\\times/g, '×'],
             [/\\div/g, '÷'],
             [/\\pm/g, '±'],
-            [/\\le/g, '≤'],
-            [/\\ge/g, '≥'],
+            [/\\leq?/g, '≤'],
+            [/\\geq?/g, '≥'],
             [/\\neq/g, '≠'],
             [/\\approx/g, '≈'],
             [/\\infty/g, '∞'],
@@ -4672,7 +4729,7 @@
             [/\\to|\\rightarrow/g, '→'],
             [/\\leftarrow/g, '←'],
             [/\\,/g, ' '],
-            [/\\text\{([^{}]+)\}/g, '$1'],
+            [/\\(?:text|mathrm|mathbf)\{([^{}]+)\}/g, '$1'],
             [/\^2\b/g, '²'],
             [/\^3\b/g, '³'],
             [/[{}]/g, ''],
@@ -4745,20 +4802,36 @@
         }
 
         function buildVisualLines(rawText, maxWidth, fontSize, weight = 600, forceDisplay = false) {
-          const raw = String(rawText ?? '');
-          const rawParas = raw.split(/\r?\n/);
+          const normalized = normalizeFormulaInput(rawText);
+          // Parse math delimiters on whole text first so multi-line $$...$$ or \[...\] stay intact,
+          // then split text segments along explicit line breaks into paragraphs.
+          const wholeSegs = splitMathSegments(normalized, forceDisplay);
+          const rawParas = [[]];
+          wholeSegs.forEach((seg) => {
+            if (seg.kind === 'math') {
+              rawParas[rawParas.length - 1].push(seg);
+              return;
+            }
+            const lines = seg.text.split(/\r?\n/);
+            lines.forEach((chunk, idx) => {
+              if (idx > 0) rawParas.push([]);
+              if (chunk) rawParas[rawParas.length - 1].push({ kind: 'text', text: chunk });
+            });
+          });
+
           const resultLines = [];
 
-          for (const para of rawParas) {
-            const trimmed = para.trim();
-            if (!trimmed) {
+          for (const paraSegs of rawParas) {
+            const joined = paraSegs.map((s) => (s.kind === 'text' ? s.text : `$${s.tex}$`)).join('').trim();
+            if (!joined) {
               resultLines.push({ tokens: [{ kind: 'text', text: '' }], isPureText: true, text: '', hasDisplayMath: false });
               continue;
             }
-            const segs = splitMathSegments(trimmed, forceDisplay);
+            const segs = paraSegs;
             const hasMath = segs.some((s) => s.kind === 'math');
 
             if (!hasMath) {
+              const trimmed = joined;
               const words = trimmed.split(/\s+/);
               let current = words[0];
               for (let i = 1; i < words.length; i++) {
@@ -5037,11 +5110,27 @@
                 const svgY = line.hasDisplayMath && line.items.length === 1
                   ? curTopY + (line.h - it.h) / 2
                   : baselineY - it.h - it.vAlignPx;
-                svgClone.setAttribute('x', itemLeftX.toFixed(2));
-                svgClone.setAttribute('y', svgY.toFixed(2));
-                svgClone.setAttribute('width', it.w.toFixed(2));
-                svgClone.setAttribute('height', it.h.toFixed(2));
-                wrapG.appendChild(svgClone);
+                const vbParts = String(svgClone.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+                if (vbParts.length === 4 && vbParts[2] > 0 && vbParts[3] > 0 && svgClone.childNodes && svgClone.childNodes.length > 0) {
+                  const [vbX, vbY, vbW, vbH] = vbParts;
+                  const sx = it.w / vbW;
+                  const sy = it.h / vbH;
+                  const mathG = svgEl('g', {
+                    transform: `translate(${itemLeftX.toFixed(2)}, ${svgY.toFixed(2)}) scale(${sx.toFixed(6)}, ${sy.toFixed(6)}) translate(${(-vbX).toFixed(2)}, ${(-vbY).toFixed(2)})`,
+                    fill,
+                    color: fill,
+                  });
+                  while (svgClone.firstChild) {
+                    mathG.appendChild(svgClone.firstChild);
+                  }
+                  wrapG.appendChild(mathG);
+                } else {
+                  svgClone.setAttribute('x', itemLeftX.toFixed(2));
+                  svgClone.setAttribute('y', svgY.toFixed(2));
+                  svgClone.setAttribute('width', it.w.toFixed(2));
+                  svgClone.setAttribute('height', it.h.toFixed(2));
+                  wrapG.appendChild(svgClone);
+                }
               } else {
                 const ft = svgEl('text', {
                   x: itemCenterX,
@@ -5063,6 +5152,18 @@
 
             curTopY += line.h;
           });
+
+          const fitScale = Math.min(
+            1,
+            maxW > 0 && maxLineW > maxW ? maxW / maxLineW : 1,
+            maxH > 0 && totalH > maxH ? maxH / totalH : 1
+          );
+          if (fitScale < 0.995) {
+            wrapG.setAttribute(
+              'transform',
+              `translate(${cx.toFixed(2)}, ${cy.toFixed(2)}) scale(${fitScale.toFixed(4)}) translate(${(-cx).toFixed(2)}, ${(-cy).toFixed(2)})`
+            );
+          }
 
           parent.appendChild(wrapG);
           return { el: wrapG, size, lines, totalH, maxLineW };
@@ -5365,7 +5466,8 @@
           }
           if (elem.type === 'text') {
             const size = Math.max(14, Number(elem.size) || 24);
-            const fit = fitWrappedText(elem.text || '', CANVAS_W - 60, 180, size, 15, 800, 1.35, false);
+            const txt = elem.text || elem.latex || elem.formula || '';
+            const fit = fitWrappedText(txt, CANVAS_W - 60, 180, size, 15, 800, 1.35, false);
             const maxW = Math.max(80, fit.maxLineW) + 20;
             const totalH = Math.max(32, fit.totalH) + 12;
             const cx = Number(elem.x) || 500;
@@ -5394,7 +5496,7 @@
         function computeNoteBounds(note, elementsMap) {
           const target = elementsMap.get(String(note.target || ''));
           const tb = getElementBounds(target) || { cx: 240, cy: 200, x: 160, y: 160, w: 160, h: 80 };
-          const text = String(note.text || '');
+          const text = String(note.text ?? note.latex ?? note.formula ?? '');
           const fit = fitWrappedText(text, 224, 220, 14.5, 11.5, 600, 1.5, false);
           const w = Math.min(276, Math.max(168, fit.maxLineW + 38));
           const h = Math.max(76, fit.totalH + 34);
@@ -5510,7 +5612,7 @@
               appendMultilineText(labelG, {
                 cx: b.cx,
                 cy: b.cy,
-                text: elem.text || '',
+                text: elem.text ?? elem.latex ?? elem.formula ?? elem.label ?? '',
                 maxW: b.w - 18,
                 maxH: b.h - 14,
                 baseSize: 18,
@@ -5543,7 +5645,7 @@
               appendMultilineText(labelG, {
                 cx: b.cx,
                 cy: b.cy,
-                text: elem.text || '',
+                text: elem.text ?? elem.latex ?? elem.formula ?? elem.label ?? '',
                 maxW: b.r * 1.54,
                 maxH: b.r * 1.46,
                 baseSize: 17.5,
@@ -5564,7 +5666,7 @@
               appendMultilineText(g, {
                 cx,
                 cy,
-                text: elem.text || '',
+                text: elem.text ?? elem.latex ?? elem.formula ?? '',
                 maxW: CANVAS_W - 60,
                 maxH: 140,
                 baseSize: size,
@@ -5808,36 +5910,119 @@
           if (arr.label) {
             const labelG = svgEl('g', { class: isNew ? 'anim-pop' : '' });
             if (isNew) labelG.style.setProperty('--anim-delay', `${baseDelay + 240}ms`);
-            const lblSize = Math.round(14 * Math.max(0.9, Math.min(1.18, Number(state.fontScale) || 1)) * 10) / 10;
-            const labelW = Math.max(54, measureTextWidth(arr.label, lblSize, 700) + 20);
-            const labelH = Math.round(lblSize * 2);
+
+            const dx = p1.x - p0.x;
+            const dy = p1.y - p0.y;
+            const chordLen = Math.hypot(dx, dy);
+            const dux = dx / (chordLen || 1);
+            const duy = dy / (chordLen || 1);
+            const curveDev = Math.hypot(cx - (p0.x + p1.x) / 2, cy - (p0.y + p1.y) / 2);
+
+            const tailClear = 7;
+            const headClear = headLen + 6;
+            const usableLen = Math.max(0, chordLen - tailClear - headClear);
+
+            // Center label inside the usable interval [tailClear, chordLen - headClear] along straight/low-curve arrows
+            const sCenter = tailClear + usableLen / 2;
+            const tPos = chordLen > 1 && curveDev < 18
+              ? Math.max(0.32, Math.min(0.5, sCenter / chordLen))
+              : 0.48;
+            const omt = 1 - tPos;
+            let anchorX = omt * omt * p0.x + 2 * omt * tPos * cx + tPos * tPos * p1.x;
+            let anchorY = omt * omt * p0.y + 2 * omt * tPos * cy + tPos * tPos * p1.y;
+
+            const baseLblSize = Math.round(12.8 * Math.max(0.9, Math.min(1.15, Number(state.fontScale) || 1)) * 10) / 10;
+            const inlineMaxW = Math.max(28, usableLen - 4);
+            // Measure & wrap label so the pill sits comfortably inside usableLen with crisp padding
+            let fit = fitWrappedText(arr.label, Math.max(24, inlineMaxW - 10), 38, baseLblSize, 8.6, 700, 1.18, false);
+            let pillPadX = Math.max(8, Math.round(fit.size * 0.72));
+            let pillW = Math.max(30, fit.maxLineW + pillPadX);
+            let pillH = Math.max(Math.round(fit.size * 1.56), Math.round(fit.totalH + 6));
+
+            if (pillW > inlineMaxW && fit.size > 8.8) {
+              const targetTextW = Math.max(20, inlineMaxW - pillPadX);
+              fit = fitWrappedText(arr.label, targetTextW, 42, Math.max(8.6, fit.size - 1.5), 8.6, 700, 1.16, false);
+              pillPadX = Math.max(8, Math.round(fit.size * 0.68));
+              pillW = Math.max(30, fit.maxLineW + pillPadX);
+              pillH = Math.max(Math.round(fit.size * 1.52), Math.round(fit.totalH + 6));
+            }
+
+            // Projected half-span of axis-aligned pill along the arrow unit vector
+            const projHalf = (Math.abs(dux) * pillW + Math.abs(duy) * pillH) / 2;
+            const needsSideOffset = chordLen < 68 || projHalf * 2 > usableLen;
+
+            if (!needsSideOffset) {
+              // Clamp anchor along the chord so neither node edge nor arrowhead is touched
+              const sAnchor = (anchorX - p0.x) * dux + (anchorY - p0.y) * duy;
+              const sMin = tailClear + projHalf;
+              const sMax = chordLen - headClear - projHalf;
+              if (sMin <= sMax) {
+                const sClamped = Math.max(sMin, Math.min(sMax, sAnchor));
+                const ds = sClamped - sAnchor;
+                anchorX += dux * ds;
+                anchorY += duy * ds;
+              }
+            } else {
+              // Label doesn't fit inline cleanly: place cleanly clear of shaft, arrowhead & both endpoint shapes
+              const sideMaxW = Math.max(82, Math.min(168, chordLen + 44));
+              fit = fitWrappedText(arr.label, sideMaxW - 14, 46, baseLblSize, 9.5, 700, 1.2, false);
+              pillPadX = Math.max(10, Math.round(fit.size * 0.78));
+              pillW = Math.max(38, fit.maxLineW + pillPadX);
+              pillH = Math.max(Math.round(fit.size * 1.62), Math.round(fit.totalH + 6));
+
+              let nx = -duy;
+              let ny = dux;
+              if (ny > 0.05) {
+                nx = -nx;
+                ny = -ny;
+              }
+              let push = pillH / 2 + 12;
+              const overlapsBox = (px, py, pw, ph, box) => {
+                if (!box) return false;
+                const pad = 5;
+                return (
+                  px + pw / 2 > box.x - pad &&
+                  px - pw / 2 < box.x + box.w + pad &&
+                  py + ph / 2 > box.y - pad &&
+                  py - ph / 2 < box.y + box.h + pad
+                );
+              };
+              while (
+                push < 140 &&
+                (overlapsBox(anchorX + nx * push, anchorY + ny * push, pillW, pillH, fb) ||
+                  overlapsBox(anchorX + nx * push, anchorY + ny * push, pillW, pillH, tb))
+              ) {
+                push += 6;
+              }
+              anchorX += nx * push;
+              anchorY += ny * push;
+            }
+
             labelG.appendChild(
               svgEl('rect', {
-                x: midX - labelW / 2,
-                y: midY - labelH / 2,
-                width: labelW,
-                height: labelH,
-                rx: Math.round(labelH / 2),
+                x: anchorX - pillW / 2,
+                y: anchorY - pillH / 2,
+                width: pillW,
+                height: pillH,
+                rx: Math.min(Math.round(pillH / 2), 14),
                 fill: scheme.pillBg,
                 stroke,
                 'stroke-width': 1.5,
-                'stroke-opacity': 0.65,
+                'stroke-opacity': 0.72,
               })
             );
-            const rtl = isRTL(arr.label);
-            const t = svgEl('text', {
-              x: midX,
-              y: midY + lblSize * 0.35,
-              'text-anchor': 'middle',
+            appendMultilineText(labelG, {
+              cx: anchorX,
+              cy: anchorY,
+              text: arr.label,
+              maxW: Math.max(20, pillW - 6),
+              maxH: Math.max(16, pillH - 4),
+              baseSize: fit.size,
+              minSize: 8.6,
+              weight: 700,
               fill: stroke,
-              'font-size': lblSize,
-              'font-weight': 700,
-              'font-family': 'Vazirmatn, "Plus Jakarta Sans", Tahoma, sans-serif',
-              direction: rtl ? 'rtl' : 'ltr',
-              'unicode-bidi': 'plaintext',
+              lineRatio: 1.18,
             });
-            t.textContent = arr.label;
-            labelG.appendChild(t);
             g.appendChild(labelG);
           }
 
@@ -6102,7 +6287,7 @@
           appendMultilineText(inner, {
             cx: nb.cx,
             cy: nb.cy + 3,
-            text: elem.text || '',
+            text: elem.text ?? elem.latex ?? elem.formula ?? '',
             maxW: nb.w - 22,
             maxH: nb.h - 20,
             baseSize: 15,
