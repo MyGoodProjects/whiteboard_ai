@@ -1,0 +1,6 @@
+{
+  "name": "AI Professor's Smart Whiteboard",
+  "description": "An interactive, step-by-step smart whiteboard with hand-drawn visuals, dual whiteboard/chalkboard themes, full Persian RTL & English LTR support, timeline playback, and a zero-API prompt bridge for any chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
