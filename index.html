@@ -900,7 +900,7 @@
       .lp-select:focus,
       .lp-textarea:focus {
         border-color: var(--accent);
-        background: var(--bg-panel);
+        background-color: var(--bg-panel);
       }
 
       .lp-seg {
@@ -4106,32 +4106,28 @@
           <div class="bridge-section">
             <h2 class="bridge-heading">۱. شروع درس جدید با چت‌بات رایگان</h2>
             <p class="bridge-desc">
-              پرامپت اولیه را کپی کرده و داخل هر چت‌بات رایگانی (ChatGPT، Gemini، Claude یا DeepSeek) بفرستید تا درس را قدم‌به‌قدم و در قالب JSON بسازد.
+              برای تنظیم پارامترها (موضوع، سبک تخته‌ای یا اسلایدی، تعداد و اندازه گام‌ها، فرمول و تصویر) و ساخت پرامپت اولیه، به صفحه درس جدید بروید.
             </p>
-            <div class="lang-switch" role="group" aria-label="زبان پرامپت">
-              <button type="button" class="lang-btn is-active" id="prompt-lang-fa">فارسی</button>
-              <button type="button" class="lang-btn" id="prompt-lang-en">انگلیسی</button>
-            </div>
             <button type="button" class="btn btn-secondary" id="btn-copy-system">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
               </svg>
-              <span>کپی پرامپت سیستم اولیه</span>
+              <span>رفتن به صفحه ساخت درس جدید و پرامپت</span>
             </button>
           </div>
 
           <div class="bridge-section">
             <h2 class="bridge-heading">۲. ادامه تدریس روی همین تخته</h2>
             <p class="bridge-desc">
-              تمام المان‌های فعلی تخته (شناسه، نوع، متن و مختصات) همراه با سؤال یا پاسخ شما بسته‌بندی می‌شوند تا هوش مصنوعی بدون پاک کردن تخته ادامه دهد.
+              تمام المان‌های فعلی تخته همراه با متن شما بسته‌بندی می‌شوند تا هوش مصنوعی بدون پاک کردن تخته ادامه دهد.
             </p>
-            <label for="student-reply-input" class="sr-only">پاسخ یا سؤال شما</label>
+            <label for="student-reply-input" class="sr-only">پاسخ به سؤال استاد یا سؤال از استاد (اختیاری)</label>
             <textarea
               id="student-reply-input"
               class="input-area"
               dir="auto"
-              placeholder="پاسخ خود به سؤال استاد یا سؤال بعدی را اینجا بنویسید..."
+              placeholder="پاسخ به سؤال استاد یا سؤال از استاد (می‌توانید خالی بگذارید)..."
             ></textarea>
             <div class="board-snapshot-info tabular-nums" id="board-snapshot-info">
               المان‌های فعلی روی تخته: ۰
@@ -7517,7 +7513,7 @@
               el.btnContinueAsk.hidden = isLastStep;
             }
             if (el.btnAnswerAsk) {
-              el.btnAnswerAsk.textContent = isLastStep ? 'ادامه تدریس و پرسش از هوش مصنوعی' : 'پاسخ و ادامه تدریس';
+              el.btnAnswerAsk.textContent = isLastStep ? 'پاسخ به پرسش و ادامه تدریس' : 'پاسخ و ادامه تدریس';
             }
             if (state.isPlaying) pauseAutoPlay();
           } else {
@@ -8395,55 +8391,57 @@
         /* ------------------------------------------------------------------
            M. ZERO-API FREE AI PROMPT BRIDGE & 100% RELIABLE COPY SYSTEM
            ------------------------------------------------------------------ */
+        const STEP_META_MAP = {
+          xs: {
+            faCount: '۱۰ تا ۱۲',
+            enCount: '10 to 12',
+            faHint: '۱ حرکت ساده در هر گام · حدود ۱۰ تا ۱۲ گام.',
+            faRule: 'گام‌ها خیلی کوچک و میکرو باشند (در هر گام فقط ۱ حرکت ساده) و توضیح "say" کوتاه و بسیار شفاف (۲ تا ۳ جمله) باشد تا یادگیری کاملاً آهسته و بدون فشار پیش برود.',
+            enRule: 'Break the lesson into micro steps (1 simple action per step) with crisp, gentle explanations (2 to 3 sentences per "say") so the learner absorbs one tiny piece at a time.',
+          },
+          small: {
+            faCount: '۸ تا ۱۰',
+            enCount: '8 to 10',
+            faHint: '۱ تا ۲ حرکت در هر گام · حدود ۸ تا ۱۰ گام.',
+            faRule: 'گام‌ها کوچک و جزءبه‌جزء باشند (در هر گام ۱ تا ۲ حرکت ساده) و توضیح "say" روان و متمرکز (۲ تا ۴ جمله) باشد تا هر ایده کاملاً جا بیفتد.',
+            enRule: 'Break the lesson into small, bite-sized steps (1 to 2 actions per step) with gentle, crystal-clear explanations (2 to 4 sentences per "say").',
+          },
+          medium: {
+            faCount: '۵ تا ۷',
+            enCount: '5 to 7',
+            faHint: '۲ تا ۴ حرکت مرتبط در هر گام · حدود ۵ تا ۷ گام.',
+            faRule: 'در هر گام، ۲ تا ۴ رسم مرتبط را در آرایه "actions": [...] کنار هم گروه کن و در "say" یک پاراگراف صمیمی و عمیق ۴ تا ۶ جمله‌ای (چرایی، منطق و نکته طلایی) بنویس.',
+            enRule: 'Group 2 to 4 related drawings together inside each step\'s "actions" array with a rich, conversational 4–6 sentence "say" paragraph explaining mechanism, intuition, and takeaways.',
+          },
+          large: {
+            faCount: '۳ تا ۵',
+            enCount: '3 to 5',
+            faHint: '۴ تا ۵ حرکت در هر گام · حدود ۳ تا ۵ گام.',
+            faRule: 'گام‌ها بزرگ و جامع باشند (در هر گام ۴ تا ۵ حرکت هماهنگ در آرایه "actions") و توضیح "say" عمیق و کامل (۵ تا ۷ جمله) باشد که کل تصویر موضوع را منتقل کند.',
+            enRule: 'Group each step into a rich, big scene (4 to 5 coordinated actions per step) with a deep, comprehensive 5–7 sentence "say" paragraph covering intuition, details, and connections.',
+          },
+          xl: {
+            faCount: '۲ تا ۳',
+            enCount: '2 to 3',
+            faHint: '۵ تا ۶ حرکت جامع در هر گام · حدود ۲ تا ۳ گام.',
+            faRule: 'گام‌ها خیلی بزرگ و فشرده باشند (در هر گام ۵ تا ۶ حرکت کلیدی در آرایه "actions") و در "say" یک توضیح کامل و جمع‌بندی‌شده (۶ تا ۸ جمله) ارائه بده تا کل مبحث سریع و یکپارچه پوشش داده شود.',
+            enRule: 'Pack each step into a dense, master-summary scene (5 to 6 coordinated actions per step) with a thorough 6–8 sentence "say" paragraph synthesizing the whole concept rapidly.',
+          },
+        };
+
+        const LESSON_ICON_NAMES_SAMPLE = 'cpu, memory, database, server, cloud, network, wifi, globe, lock, shield, key, code, terminal, bug, rocket, zap, atom, flask, dna, brain, heart, leaf, sun, moon, star, target, compass, layers, chart, book, lightbulb, warning, check, clock, gear, users, user, folder, file, search, message, mail, cart, dollar, trophy, flag, home, battery, camera, music, magnet, scale, microscope, image';
+
         function buildInitialSystemPrompt(lang, overrideConfig = null) {
           const cfg = { ...DEFAULT_LESSON_PROMPT_CONFIG, ...(state.lessonPromptConfig || {}), ...(overrideConfig || {}) };
           const useLang = lang === 'en' || lang === 'fa' ? lang : cfg.lang;
           const isSlide = cfg.style === 'slide';
           const topicClean = String(cfg.topic || '').trim();
           const notesClean = String(cfg.notes || '').trim();
-
-          const stepMetaMap = {
-            xs: {
-              faCount: '۱۰ تا ۱۲',
-              enCount: '10 to 12',
-              faHint: '۱ حرکت ساده در هر گام · حدود ۱۰ تا ۱۲ گام.',
-              faRule: 'گام‌ها خیلی کوچک و میکرو باشند (در هر گام فقط ۱ حرکت ساده) و توضیح "say" کوتاه و بسیار شفاف (۲ تا ۳ جمله) باشد تا یادگیری کاملاً آهسته و بدون فشار پیش برود.',
-              enRule: 'Break the lesson into micro steps (1 simple action per step) with crisp, gentle explanations (2 to 3 sentences per "say") so the learner absorbs one tiny piece at a time.',
-            },
-            small: {
-              faCount: '۸ تا ۱۰',
-              enCount: '8 to 10',
-              faHint: '۱ تا ۲ حرکت در هر گام · حدود ۸ تا ۱۰ گام.',
-              faRule: 'گام‌ها کوچک و جزءبه‌جزء باشند (در هر گام ۱ تا ۲ حرکت ساده) و توضیح "say" روان و متمرکز (۲ تا ۴ جمله) باشد تا هر ایده کاملاً جا بیفتد.',
-              enRule: 'Break the lesson into small, bite-sized steps (1 to 2 actions per step) with gentle, crystal-clear explanations (2 to 4 sentences per "say").',
-            },
-            medium: {
-              faCount: '۵ تا ۷',
-              enCount: '5 to 7',
-              faHint: '۲ تا ۴ حرکت مرتبط در هر گام · حدود ۵ تا ۷ گام.',
-              faRule: 'در هر گام، ۲ تا ۴ رسم مرتبط را در آرایه "actions": [...] کنار هم گروه کن و در "say" یک پاراگراف صمیمی و عمیق ۴ تا ۶ جمله‌ای (چرایی، منطق و نکته طلایی) بنویس.',
-              enRule: 'Group 2 to 4 related drawings together inside each step\'s "actions" array with a rich, conversational 4–6 sentence "say" paragraph explaining mechanism, intuition, and takeaways.',
-            },
-            large: {
-              faCount: '۳ تا ۵',
-              enCount: '3 to 5',
-              faHint: '۴ تا ۵ حرکت در هر گام · حدود ۳ تا ۵ گام.',
-              faRule: 'گام‌ها بزرگ و جامع باشند (در هر گام ۴ تا ۵ حرکت هماهنگ در آرایه "actions") و توضیح "say" عمیق و کامل (۵ تا ۷ جمله) باشد که کل تصویر موضوع را منتقل کند.',
-              enRule: 'Group each step into a rich, big scene (4 to 5 coordinated actions per step) with a deep, comprehensive 5–7 sentence "say" paragraph covering intuition, details, and connections.',
-            },
-            xl: {
-              faCount: '۲ تا ۳',
-              enCount: '2 to 3',
-              faHint: '۵ تا ۶ حرکت جامع در هر گام · حدود ۲ تا ۳ گام.',
-              faRule: 'گام‌ها خیلی بزرگ و فشرده باشند (در هر گام ۵ تا ۶ حرکت کلیدی در آرایه "actions") و در "say" یک توضیح کامل و جمع‌بندی‌شده (۶ تا ۸ جمله) ارائه بده تا کل مبحث سریع و یکپارچه پوشش داده شود.',
-              enRule: 'Pack each step into a dense, master-summary scene (5 to 6 coordinated actions per step) with a thorough 6–8 sentence "say" paragraph synthesizing the whole concept rapidly.',
-            },
-          };
-          const chosenMeta = stepMetaMap[cfg.stepSize] || stepMetaMap.medium;
+          const chosenMeta = STEP_META_MAP[cfg.stepSize] || STEP_META_MAP.medium;
           const hasExplicitCount = STEP_COUNT_VALUES.includes(String(cfg.stepCount)) && String(cfg.stepCount) !== 'auto';
           const chosenCountEn = hasExplicitCount ? `exactly ${cfg.stepCount}` : chosenMeta.enCount;
           const chosenCountFa = hasExplicitCount ? `دقیقاً ${toFaDigits(cfg.stepCount)}` : chosenMeta.faCount;
-          const iconNamesSample = 'cpu, memory, database, server, cloud, network, wifi, globe, lock, shield, key, code, terminal, bug, rocket, zap, atom, flask, dna, brain, heart, leaf, sun, moon, star, target, compass, layers, chart, book, lightbulb, warning, check, clock, gear, users, user, folder, file, search, message, mail, cart, dollar, trophy, flag, home, battery, camera, music, magnet, scale, microscope, image';
+          const iconNamesSample = LESSON_ICON_NAMES_SAMPLE;
 
           if (useLang === 'en') {
             const paceRule = chosenMeta.enRule;
@@ -8673,10 +8671,12 @@ ${topicClosingFa}`;
         function buildFollowUpPrompt() {
           const bState = computeBoardState(state.steps, state.currentIndex);
           const studentText = el.studentReplyInput.value.trim();
-          const cfg = state.lessonPromptConfig || DEFAULT_LESSON_PROMPT_CONFIG;
+          const cfg = { ...DEFAULT_LESSON_PROMPT_CONFIG, ...(state.lessonPromptConfig || {}) };
+          const useLang = cfg.lang === 'en' ? 'en' : (state.promptLang === 'en' ? 'en' : 'fa');
           const isSlide = cfg.style === 'slide';
+          const chosenMeta = STEP_META_MAP[cfg.stepSize] || STEP_META_MAP.medium;
           const hasExplicitCount = STEP_COUNT_VALUES.includes(String(cfg.stepCount)) && String(cfg.stepCount) !== 'auto';
-          const allowImages = cfg.includeImages !== false;
+          const notesClean = String(cfg.notes || '').trim();
           const items = bState.order.map((id) => {
             const e = bState.elements.get(id);
             const summary = { id: e.id, type: e.type };
@@ -8696,45 +8696,80 @@ ${topicClosingFa}`;
             return summary;
           });
 
-          const lastQuestion = bState.activeAsk?.question ? `\nآخرین سؤال استاد: «${bState.activeAsk.question}»\n` : '';
+          const lastQuestion = bState.activeAsk?.question
+            ? (useLang === 'en'
+              ? `\nLast professor question: "${bState.activeAsk.question}"\n`
+              : `\nآخرین سؤال استاد: «${bState.activeAsk.question}»\n`)
+            : '';
           const boardJson = JSON.stringify(items, null, 2);
 
-          if (state.promptLang === 'en') {
+          if (useLang === 'en') {
             const modeLine = isSlide
-              ? 'Continue teaching in SLIDE MODE: start each new step with `{ "type": "clear" }` so every step is a clean standalone slide.'
-              : 'Continue teaching on the SAME persistent 1000x560 whiteboard. Do NOT erase existing elements unless the board is full.';
-            const mediaLine = allowImages
-              ? ' Images (`"type": "image"` with real `https://` URL) and icons (`"type": "icon"` with PNG `"url"` or built-in `"name"` like cpu, database, atom, lightbulb, target, rocket) are also supported.'
-              : '';
-            const countEn = hasExplicitCount ? `exactly ${cfg.stepCount} rich scenes` : '2 to 4 rich scenes';
+              ? 'Continue teaching in SLIDE MODE (strictly match the initial lesson): put `{ "type": "clear" }` as the FIRST action inside EVERY new step so each step renders as a clean standalone slide.'
+              : 'Continue teaching in WHITEBOARD MODE (CUMULATIVE, matching the initial lesson) on the SAME 1000x560 board. Do NOT erase existing elements unless the board is genuinely full; reference existing elements by their exact "id" (highlight, ring, strike, note, or connect new arrows/shapes in free space).';
+            const levelRule =
+              cfg.level === 'beginner'
+                ? 'Audience level: Complete beginner — keep terminology simple and intuition-first.'
+                : cfg.level === 'advanced'
+                  ? 'Audience level: Advanced / specialist — keep technical rigor, edge cases, and trade-offs.'
+                  : 'Audience level: Intermediate / university student — balance intuition and precision.';
+            const extras = [];
+            if (cfg.includeExamples) extras.push('Include concrete real-world analogies or numerical examples.');
+            if (cfg.includeFormulas) extras.push('MathJax formulas ($...$, $$...$$, or `"type": "formula"`) are supported with double-escaped backslashes in JSON.');
+            if (cfg.includeImages) extras.push(`Images (\`"type": "image"\` with direct \`https://\` URL) and icons (\`"type": "icon"\` with PNG \`"url"\` or built-in \`"name"\`: ${LESSON_ICON_NAMES_SAMPLE}) are supported.`);
+            if (cfg.includeCharts) extras.push('Use a comparative bar/line chart (`"type": "chart"`) where helpful.');
+            extras.push(
+              cfg.includeAsk
+                ? 'End the final step with an `"ask"` action posing a thought-provoking question.'
+                : 'Do NOT include an `"ask"` quiz action; close smoothly with a concise takeaway.'
+            );
+            if (notesClean) extras.push(`Additional preferences: ${notesClean}`);
+            const countEn = hasExplicitCount ? `exactly ${cfg.stepCount} steps` : `${chosenMeta.enCount} steps`;
             return `${modeLine}
-Group related board edits together in "actions": [...] (2 to 5 actions per step) and pair each step with a rich, deep 4–6 sentence "say" paragraph (mechanism + real-world analogy + golden tip). Reference existing elements by their exact "id". MathJax formulas ($...$, $$...$$, or "type": "formula") are supported with double-escaped backslashes in JSON.${mediaLine}${lastQuestion}
+${levelRule}
+Pacing (strictly matching initial lesson): ${chosenMeta.enRule}
+${extras.map((line, i) => `${i + 1}. ${line}`).join('\n')}${lastQuestion}
 
 Currently visible elements on the board:
 ${boardJson}
 
 Student's reply / question:
-"${studentText || 'Please continue explaining the next concept deeply on this board.'}"
+"${studentText || 'Please continue teaching the next concept following the exact same style and pacing.'}"
 
 CRITICAL: Return ONLY valid JSON { "steps": [ { "title": "...", "actions": [ ... ], "say": "..." } ] } (${countEn}) wrapped strictly inside a SINGLE Markdown code block (\`\`\`json ... \`\`\`), with NO extra text before or after the code block.`;
           }
 
           const modeLineFa = isSlide
-            ? 'ادامه تدریس در حالت اسلایدگونه: اولین حرکت هر گام جدید را `{ "type": "clear" }` بگذار تا هر گام یک اسلاید مستقل و تمیز باشد.'
-            : 'ادامه تدریس روی همان تخته فعلی (مختصات 1000x560). لطفاً تخته را پاک نکن مگر اینکه واقعاً فضا تمام شده باشد!';
-          const mediaLineFa = allowImages
-            ? ' همچنین عکس اینترنتی (`"type": "image"` با لینک مستقیم `https://`) و آیکون PNG/داخلی (`"type": "icon"` با `"url"` یا `"name"` مثل cpu, database, atom, lightbulb, target, rocket) پشتیبانی می‌شود.'
-            : '';
-          const countFa = hasExplicitCount ? `دقیقاً ${toFaDigits(cfg.stepCount)} گام غنی` : '۲ تا ۴ گام غنی';
+            ? 'ادامه تدریس در حالت اسلایدگونه (دقیقاً مطابق پرامپت اولیه): اولین حرکت هر گام جدید را `{ "type": "clear" }` بگذار تا هر گام مثل یک اسلاید مستقل و تمیز نمایش داده شود.'
+            : 'ادامه تدریس در حالت تخته‌ای / تجمعی (دقیقاً مطابق پرامپت اولیه) روی همان تخته 1000x560. تخته را پاک نکن مگر اینکه فضا واقعاً تمام شده باشد؛ به المان‌های قبلی با همان "id" دقیقشان ارجاع بده (highlight، ring، strike، note یا شکل/فلش جدید در فضای خالی).';
+          const levelRuleFa =
+            cfg.level === 'beginner'
+              ? 'سطح مخاطب: مبتدی — با بیان کاملاً ساده و شهودی ادامه بده.'
+              : cfg.level === 'advanced'
+                ? 'سطح مخاطب: پیشرفته — با دقت فنی بالا، نکات ظریف و استدلال عمیق ادامه بده.'
+                : 'سطح مخاطب: متوسط / دانشجویی — تعادل بین شهود ساده و دقت علمی را حفظ کن.';
+          const extrasFa = [];
+          if (cfg.includeExamples) extrasFa.push('مثال یا تشبیه واقعی و ملموس (یا مقایسه عددی) بیاور.');
+          if (cfg.includeFormulas) extrasFa.push('فرمول‌های MathJax ($...$، $$...$$ یا `"type": "formula"`) با بک‌اسلش دوتایی (\\\\) پشتیبانی می‌شوند.');
+          if (cfg.includeImages) extrasFa.push(`عکس اینترنتی (\`"type": "image"\` با لینک مستقیم \`https://\`) و آیکون PNG/داخلی (\`"type": "icon"\` با \`"url"\` یا \`"name"\` مثل: ${LESSON_ICON_NAMES_SAMPLE}) پشتیبانی می‌شوند.`);
+          if (cfg.includeCharts) extrasFa.push('در جای مناسب از نمودار میله‌ای یا خطی (`"type": "chart"`) استفاده کن.');
+          extrasFa.push(
+            cfg.includeAsk
+              ? 'در پایان آخرین گام یک action از نوع `"ask"` برای به چالش کشیدن درک دانشجو بگذار.'
+              : 'سؤال چالشی `"ask"` نگذار و با یک جمع‌بندی کوتاه و کاربردی تمام کن.'
+          );
+          if (notesClean) extrasFa.push(`نکات و خواسته‌های اضافی: ${notesClean}`);
+          const countFa = hasExplicitCount ? `دقیقاً ${toFaDigits(cfg.stepCount)} گام` : `${chosenMeta.faCount} گام`;
           return `${modeLineFa}
-به المان‌های موجود با همان "id" دقیقشان ارجاع بده (با highlight، ring، strike، note یا شکل/فلش/فرمول جدید در فضای خالی).
-حرکت‌های مرتبط را در هر گام داخل "actions": [...] گروه کن (۲ تا ۵ حرکت در هر گام) و در فیلد "say" به‌جای توضیح تک‌جمله‌ای، یک پاراگراف کامل و عمیق ۴ تا ۶ جمله‌ای (با چرایی، مثال واقعی و نکته طلایی) بنویس. فرمول‌های MathJax ($...$، $$...$$ یا "type": "formula") با بک‌اسلش دوتایی (\\\\) پشتیبانی می‌شوند.${mediaLineFa}${lastQuestion}
+${levelRuleFa}
+اندازه گام‌ها (دقیقاً مطابق پرامپت اولیه): ${chosenMeta.faRule}
+${extrasFa.map((line, i) => `${toFaDigits(i + 1)}. ${line}`).join('\n')}${lastQuestion}
 
 المان‌های فعلی روی تخته:
 ${boardJson}
 
 پاسخ یا سؤال دانشجو:
-«${studentText || 'لطفاً مفهوم بعدی را عمیق و کامل روی همین تخته ادامه بده.'}»
+«${studentText || 'لطفاً مفهوم بعدی را دقیقاً با همین سبک، سطح و اندازه گام‌ها ادامه بده.'}»
 
 الزام قطعی: فقط یک JSON معتبر به شکل { "steps": [ { "title": "...", "actions": [ ... ], "say": "..." } ] } (${countFa}) تولید کن و حتماً کل آن را داخل یک باکس کد (\`\`\`json ... \`\`\`) تحویل بده؛ هیچ متن یا توضیحی بیرون از باکس کد ننویس!`;
         }
@@ -10743,22 +10778,27 @@ ${boardJson}
           }
         });
 
-        el.promptLangFa.addEventListener('click', () => {
-          state.promptLang = 'fa';
-          state.lessonPromptConfig.lang = 'fa';
-          saveLessonPromptConfig();
-          syncLessonPromptStudioUI();
-        });
+        if (el.promptLangFa) {
+          el.promptLangFa.addEventListener('click', () => {
+            state.promptLang = 'fa';
+            state.lessonPromptConfig.lang = 'fa';
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        }
 
-        el.promptLangEn.addEventListener('click', () => {
-          state.promptLang = 'en';
-          state.lessonPromptConfig.lang = 'en';
-          saveLessonPromptConfig();
-          syncLessonPromptStudioUI();
-        });
+        if (el.promptLangEn) {
+          el.promptLangEn.addEventListener('click', () => {
+            state.promptLang = 'en';
+            state.lessonPromptConfig.lang = 'en';
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        }
 
         el.btnCopySystem.addEventListener('click', () => {
-          revealAndCopyText(buildInitialSystemPrompt(state.promptLang), 'پرامپت سیستم', el.btnCopySystem);
+          closeDrawer();
+          startNewBlankLesson();
         });
 
         el.btnBuildFollowup.addEventListener('click', () => {
