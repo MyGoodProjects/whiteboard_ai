@@ -690,6 +690,11 @@
 
       .board-empty-hint.is-blank-lesson.visible {
         pointer-events: auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+        align-items: safe center;
+        padding: 14px 16px;
       }
 
       .board-empty-card {
@@ -703,12 +708,26 @@
       }
 
       .board-empty-hint.is-blank-lesson .board-empty-card {
-        max-width: 440px;
-        padding: 24px 26px;
+        width: min(760px, 100%);
+        max-width: 760px;
+        align-items: stretch;
+        text-align: right;
+        padding: 18px 20px;
+        gap: 13px;
         border-radius: 16px;
-        background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
-        border: 1.5px dashed var(--border-strong);
-        box-shadow: var(--shadow-sm);
+        background: var(--bg-panel);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-md);
+        margin: auto 0;
+        user-select: text;
+        -webkit-user-select: text;
+        cursor: default;
+      }
+
+      .board-empty-hint.is-blank-lesson .board-empty-icon,
+      .board-empty-hint.is-blank-lesson .board-empty-title,
+      .board-empty-hint.is-blank-lesson .board-empty-actions {
+        display: none;
       }
 
       .board-empty-icon {
@@ -741,6 +760,319 @@
         gap: 8px;
         flex-wrap: wrap;
         margin-top: 4px;
+      }
+
+      /* New Lesson Prompt Builder Studio (inside blank lesson page) */
+      .blank-studio {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .board-empty-hint.is-blank-lesson .blank-studio {
+        display: flex;
+      }
+
+      .blank-studio-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .blank-studio-title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .blank-studio-badge-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent-soft);
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .blank-studio-badge-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .blank-studio-title {
+        margin: 0;
+        font-size: calc(15.5px * var(--font-scale));
+        font-weight: 800;
+        color: var(--text-primary);
+        line-height: 1.3;
+      }
+
+      .blank-studio-sub {
+        margin: 2px 0 0;
+        font-size: calc(12px * var(--font-scale));
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .lp-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+      }
+
+      .lp-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+      }
+
+      .lp-field-full {
+        grid-column: 1 / -1;
+      }
+
+      .lp-label {
+        font-size: calc(11.8px * var(--font-scale));
+        font-weight: 700;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .lp-label-hint {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      .lp-input,
+      .lp-select,
+      .lp-textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-input);
+        color: var(--text-primary);
+        font-size: calc(12.8px * var(--font-scale));
+        transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+      }
+
+      .lp-input,
+      .lp-select {
+        height: 36px;
+        padding: 0 11px;
+      }
+
+      .lp-select {
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        padding-left: 28px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-position: 9px center;
+        background-size: 12px 12px;
+        background-repeat: no-repeat;
+      }
+
+      html.dark .lp-select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238fa59e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      }
+
+      .lp-textarea {
+        min-height: 48px;
+        max-height: 110px;
+        padding: 7px 11px;
+        line-height: 1.55;
+        resize: vertical;
+      }
+
+      .lp-input:focus,
+      .lp-select:focus,
+      .lp-textarea:focus {
+        border-color: var(--accent);
+        background: var(--bg-panel);
+      }
+
+      .lp-seg {
+        display: flex;
+        padding: 3px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-panel-subtle);
+        gap: 3px;
+      }
+
+      .lp-seg-5 {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .lp-seg-btn {
+        flex: 1 1 0%;
+        min-height: 30px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: calc(11.8px * var(--font-scale));
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        text-align: center;
+        transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+      }
+
+      .lp-seg-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .lp-seg-btn.is-active {
+        background: var(--bg-panel);
+        color: var(--accent);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .lp-helper {
+        font-size: 11px;
+        line-height: 1.45;
+        color: var(--text-muted);
+      }
+
+      .lp-checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .lp-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel-subtle);
+        font-size: calc(11.8px * var(--font-scale));
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        user-select: none;
+        transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+      }
+
+      .lp-check input {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .lp-check:has(input:checked) {
+        border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+        background: var(--accent-soft);
+        color: var(--text-primary);
+      }
+
+      .lp-preview-wrap {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-panel-subtle);
+      }
+
+      .lp-preview-wrap.is-open {
+        display: flex;
+      }
+
+      .lp-preview-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11.8px;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      .lp-preview-textarea {
+        width: 100%;
+        height: 140px;
+        padding: 9px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        color: var(--text-primary);
+        font-size: 11.8px;
+        line-height: 1.6;
+        resize: vertical;
+        direction: auto;
+      }
+
+      .lp-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .lp-footer-group {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 680px) {
+        .board-empty-hint.is-blank-lesson.visible {
+          padding: 10px;
+          align-items: flex-start;
+        }
+        .board-empty-hint.is-blank-lesson .board-empty-card {
+          padding: 14px 13px;
+          gap: 10px;
+        }
+        .blank-studio-head {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .lp-grid {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        .lp-seg-btn {
+          white-space: normal;
+          line-height: 1.3;
+          font-size: 11.2px;
+        }
+        .lp-seg-5 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .lp-footer {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .lp-footer-group {
+          width: 100%;
+        }
+        .lp-footer-group .btn {
+          flex: 1 1 auto;
+        }
       }
 
       /* Hand-drawn entrance animations */
@@ -2230,6 +2562,107 @@
         max-width: 500px;
       }
 
+      /* Share Lesson Modal */
+      .share-modal-overlay {
+        z-index: 66;
+      }
+
+      .share-modal-dialog {
+        max-width: 520px;
+      }
+
+      .share-lesson-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel-subtle);
+      }
+
+      .share-lesson-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .share-lesson-steps {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .share-link-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+      }
+
+      .share-link-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 38px;
+        padding: 0 11px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-input);
+        color: var(--text-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .share-link-input:focus {
+        border-color: var(--accent);
+        background: var(--bg-panel);
+      }
+
+      .share-meta {
+        font-size: 11.8px;
+        line-height: 1.5;
+        color: var(--text-muted);
+      }
+
+      .share-meta.is-warn {
+        color: #b45309;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+
+      html.dark .share-meta.is-warn {
+        color: #fcd34d;
+        background: rgba(245, 158, 11, 0.12);
+        border-color: rgba(245, 158, 11, 0.4);
+      }
+
+      .share-meta.is-error {
+        color: var(--danger);
+        background: var(--danger-soft);
+        border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+
+      .share-options-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
       .settings-head-title {
         display: inline-flex;
         align-items: center;
@@ -3317,6 +3750,24 @@
           <button
             type="button"
             class="btn btn-secondary btn-icon"
+            id="btn-share-lesson"
+            aria-label="اشتراک‌گذاری درس با لینک"
+            aria-haspopup="dialog"
+            aria-controls="share-modal"
+            title="اشتراک‌گذاری درس با لینک"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+              <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-icon"
             id="btn-settings"
             aria-label="تنظیمات ظاهر و تم‌ها"
             aria-haspopup="dialog"
@@ -3333,7 +3784,7 @@
             type="button"
             class="btn btn-secondary btn-icon"
             id="btn-hamburger"
-            aria-label="منو: مراحل درس و پل هوش مصنوعی"
+            aria-label="منو: مراحل درس و ادامه تدریس"
             aria-expanded="false"
             aria-controls="side-drawer"
             title="منو"
@@ -3387,9 +3838,132 @@
                   </svg>
                 </div>
                 <span class="board-empty-title" id="board-empty-text">تخته برای فصل جدید پاک شد — با «قدم قبلی» می‌توانید به حالت قبل برگردید</span>
-                <div class="board-empty-actions" id="board-empty-actions" hidden>
-                  <button type="button" class="btn btn-primary" id="btn-blank-import">وارد کردن JSON درس</button>
-                  <button type="button" class="btn btn-secondary" id="btn-blank-bridge">پل هوش مصنوعی</button>
+                <div class="board-empty-actions" id="board-empty-actions" hidden></div>
+
+                <!-- New Lesson Prompt Configurator (stays right on this page) -->
+                <div class="blank-studio" id="blank-lesson-studio">
+                  <div class="blank-studio-head">
+                    <div class="blank-studio-title-group">
+                      <div class="blank-studio-badge-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="12" x2="12" y1="18" y2="12"></line>
+                          <line x1="9" x2="15" y1="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div>
+                        <h2 class="blank-studio-title">تنظیم پرامپت درس جدید</h2>
+                        <p class="blank-studio-sub">تنظیمات دلخواه را انتخاب کنید و پرامپت آماده را کپی نمایید؛ پاسخ JSON هوش مصنوعی را همین‌جا وارد کنید.</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="btn-blank-import">وارد کردن JSON درس</button>
+                  </div>
+
+                  <div class="lp-grid">
+                    <div class="lp-field lp-field-full">
+                      <label class="lp-label" for="lp-topic">
+                        <span>موضوع تدریس</span>
+                        <span class="lp-label-hint">اختیاری (می‌توانید بعداً در چت‌بات بنویسید)</span>
+                      </label>
+                      <input type="text" id="lp-topic" class="lp-input" dir="auto" placeholder="مثلاً: الگوریتم مرتب‌سازی سریع، قوانین نیوتن، مشتق و کاربرد آن..." />
+                    </div>
+
+                    <div class="lp-field">
+                      <span class="lp-label">سبک تدریس</span>
+                      <div class="lp-seg" role="radiogroup" aria-label="سبک تدریس">
+                        <button type="button" class="lp-seg-btn is-active" data-lp-style="board" aria-checked="true">تخته‌ای (تجمعی)</button>
+                        <button type="button" class="lp-seg-btn" data-lp-style="slide" aria-checked="false">اسلایدگونه (پاک‌شونده)</button>
+                      </div>
+                      <span class="lp-helper" id="lp-style-hint">المان‌ها روی تخته می‌مانند و درس روی هم ساخته می‌شود.</span>
+                    </div>
+
+                    <div class="lp-field">
+                      <label class="lp-label" for="lp-count">تعداد گام در هر تدریس</label>
+                      <select id="lp-count" class="lp-select">
+                        <option value="auto" selected>خودکار (متناسب با اندازه گام)</option>
+                        <option value="4">۴ گام</option>
+                        <option value="6">۶ گام</option>
+                        <option value="8">۸ گام</option>
+                        <option value="10">۱۰ گام</option>
+                        <option value="12">۱۲ گام</option>
+                        <option value="15">۱۵ گام</option>
+                      </select>
+                      <span class="lp-helper">تعیین دقیق تعداد گام‌های هر پاسخ هوش مصنوعی.</span>
+                    </div>
+
+                    <div class="lp-field lp-field-full">
+                      <span class="lp-label">اندازه گام‌ها</span>
+                      <div class="lp-seg lp-seg-5" role="radiogroup" aria-label="اندازه گام‌ها">
+                        <button type="button" class="lp-seg-btn" data-lp-step-size="xs" aria-checked="false">خیلی کوچک</button>
+                        <button type="button" class="lp-seg-btn" data-lp-step-size="small" aria-checked="false">کوچک</button>
+                        <button type="button" class="lp-seg-btn is-active" data-lp-step-size="medium" aria-checked="true">متعادل</button>
+                        <button type="button" class="lp-seg-btn" data-lp-step-size="large" aria-checked="false">بزرگ</button>
+                        <button type="button" class="lp-seg-btn" data-lp-step-size="xl" aria-checked="false">خیلی بزرگ</button>
+                      </div>
+                      <span class="lp-helper" id="lp-step-size-hint">در هر گام ۲ تا ۴ حرکت مرتبط رسم می‌شود · حدود ۵ تا ۷ گام.</span>
+                    </div>
+
+                    <div class="lp-field">
+                      <label class="lp-label" for="lp-level">سطح مخاطب</label>
+                      <select id="lp-level" class="lp-select">
+                        <option value="beginner">مبتدی (شروع از صفر و ساده)</option>
+                        <option value="intermediate" selected>متوسط (دانشجویی و کاربردی)</option>
+                        <option value="advanced">پیشرفته (تخصصی و عمیق)</option>
+                      </select>
+                    </div>
+
+                    <div class="lp-field">
+                      <span class="lp-label">زبان تدریس و پرامپت</span>
+                      <div class="lp-seg" role="radiogroup" aria-label="زبان درس">
+                        <button type="button" class="lp-seg-btn is-active" data-lp-lang="fa" aria-checked="true">فارسی</button>
+                        <button type="button" class="lp-seg-btn" data-lp-lang="en" aria-checked="false">انگلیسی</button>
+                      </div>
+                    </div>
+
+                    <div class="lp-field lp-field-full">
+                      <span class="lp-label">اجزای آموزشی</span>
+                      <div class="lp-checks">
+                        <label class="lp-check"><input type="checkbox" id="lp-include-examples" checked /><span>مثال واقعی</span></label>
+                        <label class="lp-check"><input type="checkbox" id="lp-include-formulas" checked /><span>فرمول MathJax</span></label>
+                        <label class="lp-check"><input type="checkbox" id="lp-include-images" checked /><span>عکس و آیکون</span></label>
+                        <label class="lp-check"><input type="checkbox" id="lp-include-ask" checked /><span>سؤال چالشی</span></label>
+                        <label class="lp-check"><input type="checkbox" id="lp-include-charts" /><span>نمودار</span></label>
+                      </div>
+                    </div>
+
+                    <div class="lp-field lp-field-full">
+                      <label class="lp-label" for="lp-notes">
+                        <span>توضیح یا خواسته اضافی</span>
+                        <span class="lp-label-hint">اختیاری</span>
+                      </label>
+                      <textarea id="lp-notes" class="lp-textarea" dir="auto" rows="1" placeholder="مثلاً: تأکید روی شهود تصویری، مقایسه دو روش یا حل یک مثال عددی..."></textarea>
+                    </div>
+                  </div>
+
+                  <div class="lp-preview-wrap" id="lp-preview-wrap">
+                    <div class="lp-preview-head">
+                      <span id="lp-preview-status">پیش‌نمایش پرامپت آماده</span>
+                      <button type="button" class="btn btn-ghost" id="btn-lp-close-preview" style="height:24px;padding:0 6px;font-size:11.5px;">بستن</button>
+                    </div>
+                    <textarea id="lp-preview-textarea" class="lp-preview-textarea" readonly aria-label="پرامپت آماده درس جدید"></textarea>
+                  </div>
+
+                  <div class="lp-footer">
+                    <div class="lp-footer-group">
+                      <button type="button" class="btn btn-primary" id="btn-blank-copy-prompt">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                        <span>کپی پرامپت</span>
+                      </button>
+                      <button type="button" class="btn btn-secondary" id="btn-blank-toggle-preview">پیش‌نمایش پرامپت</button>
+                    </div>
+                    <div class="lp-footer-group">
+                      <button type="button" class="btn btn-ghost" id="btn-blank-reset-defaults">بازنشانی پیش‌فرض‌ها</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3410,7 +3984,7 @@
               <p class="ask-callout-question" id="ask-question" dir="auto"></p>
             </div>
             <div class="ask-callout-actions">
-              <button type="button" class="btn btn-primary" id="btn-answer-ask">پاسخ در پل هوش مصنوعی</button>
+              <button type="button" class="btn btn-primary" id="btn-answer-ask">پاسخ و ادامه تدریس</button>
               <button type="button" class="btn btn-secondary" id="btn-continue-ask">رد شدن</button>
             </div>
           </div>
@@ -3436,8 +4010,8 @@
               </button>
 
               <button type="button" class="btn btn-secondary" id="btn-next" title="قدم بعدی (پیکان چپ)">
-                <span class="full-only">قدم بعدی</span>
-                <span class="short-only">بعدی</span>
+                <span class="full-only" id="label-next-full">قدم بعدی</span>
+                <span class="short-only" id="label-next-short">بعدی</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m15 18-6-6 6-6"></path>
                 </svg>
@@ -3500,14 +4074,14 @@
 
     <!-- ==================== COLLAPSIBLE SIDE DRAWER ==================== -->
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
-    <aside class="side-drawer" id="side-drawer" aria-label="مراحل درس و پل هوش مصنوعی">
+    <aside class="side-drawer" id="side-drawer" aria-label="مراحل درس و ادامه تدریس و پرامپت">
       <div class="drawer-head">
         <div class="side-tabs" role="tablist">
           <button type="button" class="side-tab is-active" id="tab-steps" role="tab" aria-selected="true" aria-controls="pane-steps">
             مراحل درس
           </button>
           <button type="button" class="side-tab" id="tab-bridge" role="tab" aria-selected="false" aria-controls="pane-bridge">
-            پل هوش مصنوعی
+            ادامه تدریس و پرامپت
           </button>
         </div>
         <div class="drawer-head-actions">
@@ -3847,6 +4421,60 @@
       </div>
     </div>
 
+    <!-- Share Lesson Modal (Compressed Zero-Backend Share Link) -->
+    <div class="modal-overlay share-modal-overlay" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-dialog share-modal-dialog">
+        <div class="modal-head">
+          <h2 class="modal-title settings-head-title" id="share-modal-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+              <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+            </svg>
+            <span>اشتراک‌گذاری درس با لینک</span>
+          </h2>
+          <button type="button" class="btn btn-ghost btn-icon" id="btn-close-share" aria-label="بستن پنجره اشتراک‌گذاری" title="بستن (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="share-lesson-summary">
+            <span class="share-lesson-title" id="share-lesson-title">عنوان درس</span>
+            <span class="share-lesson-steps tabular-nums" id="share-lesson-steps">۰ گام</span>
+          </div>
+
+          <p class="settings-section-hint" style="margin:0;line-height:1.6;">
+            هر کسی که این لینک را باز کند می‌تواند کل این درس را مستقیماً روی تخته خود مشاهده و در صورت تمایل ذخیره کند. بدون نیاز به سرور یا ثبت‌نام!
+          </p>
+
+          <div class="share-options-row">
+            <label class="lp-check">
+              <input type="checkbox" id="share-include-step" />
+              <span>شروع از گام فعلی</span>
+            </label>
+          </div>
+
+          <div class="share-link-row">
+            <input type="text" id="share-link-input" class="share-link-input" readonly aria-label="لینک اشتراک‌گذاری درس" placeholder="در حال ساخت لینک..." />
+            <button type="button" class="btn btn-primary" id="btn-copy-share-link">کپی لینک</button>
+          </div>
+
+          <div class="share-meta" id="share-link-meta">در حال فشرده‌سازی و آماده‌سازی لینک...</div>
+        </div>
+
+        <div class="modal-foot" style="justify-content: space-between;">
+          <button type="button" class="btn btn-secondary" id="btn-share-download-json">دانلود فایل JSON</button>
+          <button type="button" class="btn btn-ghost" id="btn-done-share">بستن</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- ======================================================================
@@ -3869,6 +4497,8 @@
           circle: 'دایره مفهوم',
           text: 'عنوان / برچسب',
           formula: 'فرمول ریاضی',
+          image: 'تصویر / عکس',
+          icon: 'آیکون',
           arrow: 'فلش ارتباطی',
           chart: 'نمودار دست‌نویس',
           highlight: 'هایلایت ماژیکی',
@@ -4191,7 +4821,7 @@
                     question: 'اگر حافظه Cache این‌قدر سریع است و کل سیستم را شتاب می‌دهد، چرا کل حافظه کامپیوتر (مثلاً ۱ ترابایت) را از جنس Cache نمی‌سازیم؟',
                   },
                 ],
-                say: 'قبل از اینکه جواب را لو بدهم، می‌خواهم مثل یک مهندس معماری کامپیوتر فکر کنید! در مهندسی هیچ راه‌حلی مجانی نیست و پشت هر «سرعت فوق‌العاده»، یک بده‌بستان جدی (مثل قیمت ساخت، تعداد ترانزیستورها، گرما یا فضای فیزیکی روی تراشه) پنهان شده است. ایده‌تان را در بخش «پل هوش مصنوعی» بنویسید تا روی همین تخته ادامه‌ی درس را بررسی کنیم.',
+                say: 'قبل از اینکه جواب را لو بدهم، می‌خواهم مثل یک مهندس معماری کامپیوتر فکر کنید! در مهندسی هیچ راه‌حلی مجانی نیست و پشت هر «سرعت فوق‌العاده»، یک بده‌بستان جدی (مثل قیمت ساخت، تعداد ترانزیستورها، گرما یا فضای فیزیکی روی تراشه) پنهان شده است. ایده‌تان را در بخش «ادامه تدریس و پرامپت» بنویسید تا روی همین تخته ادامه‌ی درس را بررسی کنیم.',
               },
             ],
           },
@@ -4297,6 +4927,70 @@
         /* ------------------------------------------------------------------
            B. APP STATE
            ------------------------------------------------------------------ */
+        const STEP_SIZE_LEVELS = ['xs', 'small', 'medium', 'large', 'xl'];
+        const STEP_COUNT_VALUES = ['auto', '4', '6', '8', '10', '12', '15'];
+
+        const DEFAULT_LESSON_PROMPT_CONFIG = Object.freeze({
+          topic: '',
+          style: 'board', // 'board' | 'slide'
+          stepSize: 'medium', // 'xs' | 'small' | 'medium' | 'large' | 'xl'
+          stepCount: 'auto', // 'auto' | '4' | '6' | '8' | '10' | '12' | '15'
+          level: 'intermediate', // 'beginner' | 'intermediate' | 'advanced'
+          lang: 'fa', // 'fa' | 'en'
+          includeExamples: true,
+          includeFormulas: true,
+          includeImages: true,
+          includeAsk: true,
+          includeCharts: false,
+          notes: '',
+        });
+
+        function loadLessonPromptConfig() {
+          try {
+            const raw = JSON.parse(localStorage.getItem('apw_lesson_prompt_cfg') || 'null');
+            if (!raw || typeof raw !== 'object') return { ...DEFAULT_LESSON_PROMPT_CONFIG };
+            const rawCount = String(raw.stepCount || 'auto');
+            return {
+              topic: '',
+              style: raw.style === 'slide' ? 'slide' : 'board',
+              stepSize: STEP_SIZE_LEVELS.includes(raw.stepSize) ? raw.stepSize : 'medium',
+              stepCount: STEP_COUNT_VALUES.includes(rawCount) ? rawCount : 'auto',
+              level: ['beginner', 'intermediate', 'advanced'].includes(raw.level) ? raw.level : 'intermediate',
+              lang: raw.lang === 'en' ? 'en' : 'fa',
+              includeExamples: raw.includeExamples !== false,
+              includeFormulas: raw.includeFormulas !== false,
+              includeImages: raw.includeImages !== false,
+              includeAsk: raw.includeAsk !== false,
+              includeCharts: raw.includeCharts === true,
+              notes: '',
+            };
+          } catch (_err) {
+            return { ...DEFAULT_LESSON_PROMPT_CONFIG };
+          }
+        }
+
+        function saveLessonPromptConfig() {
+          try {
+            const c = state.lessonPromptConfig;
+            localStorage.setItem(
+              'apw_lesson_prompt_cfg',
+              JSON.stringify({
+                style: c.style,
+                stepSize: c.stepSize,
+                stepCount: c.stepCount,
+                level: c.level,
+                lang: c.lang,
+                includeExamples: c.includeExamples,
+                includeFormulas: c.includeFormulas,
+                includeImages: c.includeImages,
+                includeAsk: c.includeAsk,
+                includeCharts: c.includeCharts,
+              })
+            );
+          } catch (_err) {}
+        }
+
+        const initialPromptCfg = loadLessonPromptConfig();
         const state = {
           theme: localStorage.getItem('apw_theme') === 'dark' ? 'dark' : 'light',
           colorTheme: COLOR_THEMES[localStorage.getItem('apw_color_theme')] ? localStorage.getItem('apw_color_theme') : 'classic',
@@ -4306,7 +5000,8 @@
           steps: cloneSteps(BUILTIN_LESSONS.memory.steps),
           currentIndex: 0,
           direction: 'jump',
-          promptLang: 'fa',
+          promptLang: initialPromptCfg.lang,
+          lessonPromptConfig: initialPromptCfg,
           importMode: 'replace',
           autoPlayTimer: null,
           isPlaying: false,
@@ -4323,6 +5018,17 @@
         const el = {
           html: document.documentElement,
           lessonSelect: document.getElementById('lesson-select'),
+          btnShareLesson: document.getElementById('btn-share-lesson'),
+          shareModal: document.getElementById('share-modal'),
+          btnCloseShare: document.getElementById('btn-close-share'),
+          btnDoneShare: document.getElementById('btn-done-share'),
+          shareLessonTitle: document.getElementById('share-lesson-title'),
+          shareLessonSteps: document.getElementById('share-lesson-steps'),
+          shareIncludeStep: document.getElementById('share-include-step'),
+          shareLinkInput: document.getElementById('share-link-input'),
+          btnCopyShareLink: document.getElementById('btn-copy-share-link'),
+          shareLinkMeta: document.getElementById('share-link-meta'),
+          btnShareDownloadJson: document.getElementById('btn-share-download-json'),
           btnSettings: document.getElementById('btn-settings'),
           settingsModal: document.getElementById('settings-modal'),
           btnCloseSettings: document.getElementById('btn-close-settings'),
@@ -4357,7 +5063,25 @@
           boardEmptyText: document.getElementById('board-empty-text'),
           boardEmptyActions: document.getElementById('board-empty-actions'),
           btnBlankImport: document.getElementById('btn-blank-import'),
-          btnBlankBridge: document.getElementById('btn-blank-bridge'),
+          blankLessonStudio: document.getElementById('blank-lesson-studio'),
+          lpTopic: document.getElementById('lp-topic'),
+          lpCount: document.getElementById('lp-count'),
+          lpStyleHint: document.getElementById('lp-style-hint'),
+          lpStepSizeHint: document.getElementById('lp-step-size-hint'),
+          lpLevel: document.getElementById('lp-level'),
+          lpIncludeExamples: document.getElementById('lp-include-examples'),
+          lpIncludeFormulas: document.getElementById('lp-include-formulas'),
+          lpIncludeImages: document.getElementById('lp-include-images'),
+          lpIncludeAsk: document.getElementById('lp-include-ask'),
+          lpIncludeCharts: document.getElementById('lp-include-charts'),
+          lpNotes: document.getElementById('lp-notes'),
+          lpPreviewWrap: document.getElementById('lp-preview-wrap'),
+          lpPreviewStatus: document.getElementById('lp-preview-status'),
+          lpPreviewTextarea: document.getElementById('lp-preview-textarea'),
+          btnLpClosePreview: document.getElementById('btn-lp-close-preview'),
+          btnBlankCopyPrompt: document.getElementById('btn-blank-copy-prompt'),
+          btnBlankTogglePreview: document.getElementById('btn-blank-toggle-preview'),
+          btnBlankResetDefaults: document.getElementById('btn-blank-reset-defaults'),
           zoomReadout: document.getElementById('zoom-readout'),
           btnZoomIn: document.getElementById('btn-zoom-in'),
           btnZoomOut: document.getElementById('btn-zoom-out'),
@@ -4376,6 +5100,8 @@
           timelineTrack: document.getElementById('timeline-track'),
           btnPrev: document.getElementById('btn-prev'),
           btnNext: document.getElementById('btn-next'),
+          labelNextFull: document.getElementById('label-next-full'),
+          labelNextShort: document.getElementById('label-next-short'),
           btnPlay: document.getElementById('btn-play'),
           iconPlay: document.getElementById('icon-play'),
           labelPlay: document.getElementById('label-play'),
@@ -5372,7 +6098,413 @@
            ------------------------------------------------------------------ */
         function normalizeType(step) {
           const t = String(step?.type || step?.action || '').trim().toLowerCase();
-          return t === 'math' ? 'formula' : t;
+          if (t === 'math') return 'formula';
+          if (t === 'img' || t === 'photo' || t === 'picture') return 'image';
+          return t;
+        }
+
+        function sanitizeImageUrl(rawUrl) {
+          const val = String(rawUrl || '').trim();
+          if (!val) return '';
+          if (/^https?:\/\/[^\s"'<>]+$/i.test(val)) return val;
+          if (/^data:image\/(?:png|jpeg|jpg|webp|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(val)) return val;
+          return '';
+        }
+
+        const BUILTIN_ICONS = {
+          cpu: [
+            ['rect', { x: 6, y: 6, width: 12, height: 12, rx: 2 }],
+            ['rect', { x: 9, y: 9, width: 6, height: 6 }],
+            ['path', { d: 'M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4' }],
+          ],
+          chip: [
+            ['rect', { x: 6, y: 6, width: 12, height: 12, rx: 2 }],
+            ['rect', { x: 9, y: 9, width: 6, height: 6 }],
+            ['path', { d: 'M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4' }],
+          ],
+          memory: [
+            ['rect', { x: 3, y: 7, width: 18, height: 9, rx: 2 }],
+            ['path', { d: 'M7 16v3M12 16v3M17 16v3M7 11h2M11 11h2M15 11h2' }],
+          ],
+          database: [
+            ['ellipse', { cx: 12, cy: 5, rx: 8, ry: 3 }],
+            ['path', { d: 'M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5' }],
+            ['path', { d: 'M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3' }],
+          ],
+          server: [
+            ['rect', { x: 3, y: 3, width: 18, height: 7, rx: 2 }],
+            ['rect', { x: 3, y: 14, width: 18, height: 7, rx: 2 }],
+            ['path', { d: 'M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6' }],
+          ],
+          cloud: [['path', { d: 'M17.5 19H7a4.5 4.5 0 0 1-.8-8.93A6 6 0 0 1 17.8 8.5 3.8 3.8 0 0 1 17.5 19Z' }]],
+          network: [
+            ['rect', { x: 9, y: 3, width: 6, height: 5, rx: 1 }],
+            ['rect', { x: 3, y: 16, width: 6, height: 5, rx: 1 }],
+            ['rect', { x: 15, y: 16, width: 6, height: 5, rx: 1 }],
+            ['path', { d: 'M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2' }],
+          ],
+          wifi: [
+            ['path', { d: 'M5 12.55a11 11 0 0 1 14.08 0' }],
+            ['path', { d: 'M1.42 9a16 16 0 0 1 21.16 0' }],
+            ['path', { d: 'M8.53 16.11a6 6 0 0 1 6.95 0' }],
+            ['circle', { cx: 12, cy: 19.5, r: 1 }],
+          ],
+          globe: [
+            ['circle', { cx: 12, cy: 12, r: 9 }],
+            ['path', { d: 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' }],
+          ],
+          lock: [
+            ['rect', { x: 5, y: 11, width: 14, height: 10, rx: 2 }],
+            ['path', { d: 'M8 11V7a4 4 0 0 1 8 0v4' }],
+          ],
+          shield: [
+            ['path', { d: 'M12 3l8 3.5v5.5c0 4.5-3.4 8-8 9.5-4.6-1.5-8-5-8-9.5V6.5L12 3Z' }],
+            ['path', { d: 'm9 12 2 2 4-4' }],
+          ],
+          key: [
+            ['circle', { cx: 8, cy: 15, r: 4 }],
+            ['path', { d: 'm11 12 9-9M17 6l3 3M14.5 8.5l2 2' }],
+          ],
+          code: [['path', { d: 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16' }]],
+          terminal: [
+            ['rect', { x: 3, y: 4, width: 18, height: 16, rx: 2 }],
+            ['path', { d: 'm7 9 3 3-3 3M12 15h5' }],
+          ],
+          bug: [
+            ['rect', { x: 8, y: 7, width: 8, height: 12, rx: 4 }],
+            ['path', { d: 'M10 7V5a2 2 0 1 1 4 0v2M3 12h5M16 12h5M4 7l4 2M20 7l-4 2M4 18l4-2M20 18l-4-2' }],
+          ],
+          rocket: [
+            ['path', { d: 'M12 3c3.5 2 5 6 5 10l-3 3h-4l-3-3c0-4 1.5-8 5-10Z' }],
+            ['circle', { cx: 12, cy: 9.5, r: 1.5 }],
+            ['path', { d: 'M9 16 6.5 19 8 20.5 11 18M15 16l2.5 3L16 20.5 13 18' }],
+          ],
+          zap: [['polygon', { points: '13 2 4 14 11 14 10 22 20 10 13 10 13 2' }]],
+          atom: [
+            ['circle', { cx: 12, cy: 12, r: 1.8 }],
+            ['ellipse', { cx: 12, cy: 12, rx: 10, ry: 4 }],
+            ['ellipse', { cx: 12, cy: 12, rx: 10, ry: 4, transform: 'rotate(60 12 12)' }],
+            ['ellipse', { cx: 12, cy: 12, rx: 10, ry: 4, transform: 'rotate(120 12 12)' }],
+          ],
+          flask: [
+            ['path', { d: 'M9 3h6M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3' }],
+            ['path', { d: 'M7.5 15h9' }],
+          ],
+          dna: [
+            ['path', { d: 'M7 3c0 5 10 5 10 9s-10 4-10 9' }],
+            ['path', { d: 'M17 3c0 5-10 5-10 9s10 4 10 9' }],
+            ['path', { d: 'M8 6h8M8 18h8M9.5 12h5' }],
+          ],
+          brain: [
+            ['path', { d: 'M9.5 4a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 10.5a3 3 0 0 0 1.2 2.4A3.2 3.2 0 0 0 6 19a3 3 0 0 0 3.5 1h.5V4Z' }],
+            ['path', { d: 'M14.5 4a3 3 0 0 1 3 3v.5A3 3 0 0 1 20 10.5a3 3 0 0 1-1.2 2.4A3.2 3.2 0 0 1 18 19a3 3 0 0 1-3.5 1H14V4Z' }],
+          ],
+          heart: [['path', { d: 'M12 20s-7-4.6-8.5-8.7A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 8.5 4.5C19 15.4 12 20 12 20Z' }]],
+          leaf: [
+            ['path', { d: 'M5 19c0-7 5-13 14-14 0 9-6 14-14 14Z' }],
+            ['path', { d: 'M5 19c3-4 6.5-7 11-10' }],
+          ],
+          sun: [
+            ['circle', { cx: 12, cy: 12, r: 4 }],
+            ['path', { d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' }],
+          ],
+          moon: [['path', { d: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a8.5 8.5 0 1 0 9.5 9.5Z' }]],
+          star: [['polygon', { points: '12 3 14.9 8.8 21.3 9.7 16.6 14.2 17.8 20.6 12 17.5 6.2 20.6 7.4 14.2 2.7 9.7 9.1 8.8 12 3' }]],
+          target: [
+            ['circle', { cx: 12, cy: 12, r: 9 }],
+            ['circle', { cx: 12, cy: 12, r: 5 }],
+            ['circle', { cx: 12, cy: 12, r: 1.5 }],
+          ],
+          compass: [
+            ['circle', { cx: 12, cy: 12, r: 9 }],
+            ['polygon', { points: '15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5' }],
+          ],
+          layers: [
+            ['polygon', { points: '12 3 2 8 12 13 22 8 12 3' }],
+            ['path', { d: 'm2 12 10 5 10-5M2 16l10 5 10-5' }],
+          ],
+          chart: [
+            ['path', { d: 'M4 20h16' }],
+            ['path', { d: 'M7 16v-4M12 16V8M17 16v-6' }],
+          ],
+          book: [
+            ['path', { d: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21Z' }],
+            ['path', { d: 'M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1Z' }],
+          ],
+          lightbulb: [
+            ['path', { d: 'M9 18h6M10 21h4' }],
+            ['path', { d: 'M12 3a6 6 0 0 0-4 10.47c.75.68 1 1.4 1 2.53h6c0-1.13.25-1.85 1-2.53A6 6 0 0 0 12 3Z' }],
+          ],
+          warning: [
+            ['path', { d: 'M12 3 2.5 20h19L12 3Z' }],
+            ['path', { d: 'M12 9v5M12 17h.01' }],
+          ],
+          check: [
+            ['circle', { cx: 12, cy: 12, r: 9 }],
+            ['path', { d: 'm8.5 12 2.4 2.4 4.8-4.8' }],
+          ],
+          clock: [
+            ['circle', { cx: 12, cy: 12, r: 9 }],
+            ['path', { d: 'M12 7v5l3 2' }],
+          ],
+          gear: [
+            ['circle', { cx: 12, cy: 12, r: 3.5 }],
+            ['path', { d: 'M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1' }],
+          ],
+          users: [
+            ['circle', { cx: 9, cy: 8, r: 3.5 }],
+            ['path', { d: 'M3 19a6 6 0 0 1 12 0' }],
+            ['path', { d: 'M16 5.5a3 3 0 0 1 0 5.5M18 14a4.5 4.5 0 0 1 3 4.5' }],
+          ],
+          user: [
+            ['circle', { cx: 12, cy: 8, r: 4 }],
+            ['path', { d: 'M4 20a8 8 0 0 1 16 0' }],
+          ],
+          folder: [['path', { d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z' }]],
+          file: [
+            ['path', { d: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z' }],
+            ['path', { d: 'M14 3v6h6M8 13h8M8 17h5' }],
+          ],
+          search: [
+            ['circle', { cx: 11, cy: 11, r: 7 }],
+            ['path', { d: 'm20 20-4-4' }],
+          ],
+          message: [['path', { d: 'M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4V7a2 2 0 0 1 2-2Z' }]],
+          mail: [
+            ['rect', { x: 3, y: 5, width: 18, height: 14, rx: 2 }],
+            ['path', { d: 'm3 7 9 6 9-6' }],
+          ],
+          cart: [
+            ['circle', { cx: 9, cy: 20, r: 1.5 }],
+            ['circle', { cx: 18, cy: 20, r: 1.5 }],
+            ['path', { d: 'M3 4h2l2.4 11h11l2-8H6' }],
+          ],
+          dollar: [
+            ['path', { d: 'M12 3v18' }],
+            ['path', { d: 'M16.5 7.5c0-1.66-2-3-4.5-3s-4.5 1.34-4.5 3 2 2.6 4.5 3.2 4.5 1.6 4.5 3.3-2 3-4.5 3-4.5-1.34-4.5-3' }],
+          ],
+          trophy: [
+            ['path', { d: 'M8 4h8v5a4 4 0 0 1-8 0Z' }],
+            ['path', { d: 'M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v5M8 20h8' }],
+          ],
+          flag: [['path', { d: 'M5 21V4h11l-2 4 2 4H5' }]],
+          home: [
+            ['path', { d: 'm3 11 9-8 9 8' }],
+            ['path', { d: 'M5 10v10h14V10' }],
+          ],
+          battery: [
+            ['rect', { x: 3, y: 7, width: 16, height: 10, rx: 2 }],
+            ['path', { d: 'M21 10v4M7 10.5v3M11 10.5v3' }],
+          ],
+          camera: [
+            ['path', { d: 'M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z' }],
+            ['circle', { cx: 12, cy: 14, r: 3.5 }],
+          ],
+          music: [
+            ['path', { d: 'M9 18V6l10-2v12' }],
+            ['circle', { cx: 6.5, cy: 18, r: 2.5 }],
+            ['circle', { cx: 16.5, cy: 16, r: 2.5 }],
+          ],
+          magnet: [
+            ['path', { d: 'M6 4v8a6 6 0 0 0 12 0V4' }],
+            ['path', { d: 'M4 4h4v4H4zM16 4h4v4h-4z' }],
+          ],
+          scale: [
+            ['path', { d: 'M12 3v18M5 21h14M4 7h16' }],
+            ['path', { d: 'm6 7-3 7h6Z' }],
+            ['path', { d: 'm18 7-3 7h6Z' }],
+          ],
+          microscope: [
+            ['path', { d: 'M9 3h3l1 7-3 1Z' }],
+            ['path', { d: 'M6 14h10M13 10a5 5 0 0 1-2 9M5 21h14' }],
+          ],
+          image: [
+            ['rect', { x: 3, y: 4, width: 18, height: 16, rx: 2 }],
+            ['circle', { cx: 8.5, cy: 9.5, r: 1.8 }],
+            ['path', { d: 'm21 15-5-5L5 20' }],
+          ],
+        };
+
+        function appendVectorIcon(parent, iconName, cx, cy, iconSize, strokeColor, strokeWidth = 2) {
+          const key = String(iconName || '').trim().toLowerCase();
+          const shapes = BUILTIN_ICONS[key] || BUILTIN_ICONS.lightbulb;
+          const sc = iconSize / 24;
+          const ig = svgEl('g', {
+            transform: `translate(${(cx - iconSize / 2).toFixed(2)} ${(cy - iconSize / 2).toFixed(2)}) scale(${sc.toFixed(4)})`,
+            fill: 'none',
+            stroke: strokeColor,
+            'stroke-width': strokeWidth,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+          });
+          shapes.forEach(([tag, attrs]) => {
+            ig.appendChild(svgEl(tag, attrs));
+          });
+          parent.appendChild(ig);
+          return Boolean(BUILTIN_ICONS[key]);
+        }
+
+        function renderBoardImage(elem, b, seed, isNew, delay) {
+          const stroke = resolveColor(elem.color || 'slate', 'stroke');
+          const bgFill = resolveColor(elem.color || 'slate', 'fill');
+          const textColor = elem.color ? resolveColor(elem.color, 'text') : getBoardScheme().ink.text;
+          const safeUrl = sanitizeImageUrl(elem.url || elem.src || elem.href);
+          const caption = String(elem.caption || elem.label || elem.text || '').trim();
+          const clipId = `imgclip_${seed}_${Math.round(b.x)}_${Math.round(b.y)}`;
+          const rx = Math.max(0, Math.min(28, Number(elem.radius ?? 12)));
+          const fitMode = String(elem.fit || 'contain').toLowerCase() === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet';
+          const framed = elem.framed !== false;
+
+          const g = svgEl('g', { 'data-id': elem.id, class: isNew ? 'anim-pop' : '' });
+          if (isNew) g.style.setProperty('--anim-delay', `${delay}ms`);
+
+          const cp = svgEl('clipPath', { id: clipId });
+          cp.appendChild(svgEl('rect', { x: b.x + 2, y: b.y + 2, width: Math.max(10, b.w - 4), height: Math.max(10, b.h - 4), rx }));
+          el.boardDefs.appendChild(cp);
+
+          // Base card background inside frame
+          g.appendChild(
+            svgEl('rect', {
+              x: b.x + 2,
+              y: b.y + 2,
+              width: Math.max(10, b.w - 4),
+              height: Math.max(10, b.h - 4),
+              rx,
+              fill: bgFill,
+            })
+          );
+
+          // Fallback placeholder (shown immediately if no valid URL, or when external image fails to load)
+          const fallbackG = svgEl('g', { class: 'img-fallback' });
+          const iconSz = Math.max(26, Math.min(54, Math.min(b.w, b.h) * 0.36));
+          appendVectorIcon(fallbackG, elem.fallbackIcon || 'image', b.cx, b.cy - (caption ? 6 : 0), iconSz, stroke, 1.8);
+          if (!safeUrl || elem.alt) {
+            appendMultilineText(fallbackG, {
+              cx: b.cx,
+              cy: b.cy + iconSz * 0.62,
+              text: elem.alt || (safeUrl ? '' : 'تصویر در دسترس نیست'),
+              maxW: Math.max(60, b.w - 24),
+              maxH: 38,
+              baseSize: 12.5,
+              minSize: 10.5,
+              weight: 600,
+              fill: textColor,
+              lineRatio: 1.3,
+            });
+          }
+          if (safeUrl) fallbackG.setAttribute('opacity', '0');
+          g.appendChild(fallbackG);
+
+          if (safeUrl) {
+            const imgNode = svgEl('image', {
+              x: b.x + 2,
+              y: b.y + 2,
+              width: Math.max(10, b.w - 4),
+              height: Math.max(10, b.h - 4),
+              href: safeUrl,
+              preserveAspectRatio: fitMode,
+              'clip-path': `url(#${clipId})`,
+              crossorigin: 'anonymous',
+            });
+            imgNode.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', safeUrl);
+            imgNode.addEventListener('error', () => {
+              imgNode.setAttribute('display', 'none');
+              fallbackG.setAttribute('opacity', '1');
+            });
+            imgNode.addEventListener('load', () => {
+              fallbackG.setAttribute('opacity', '0');
+            });
+            g.appendChild(imgNode);
+          }
+
+          if (framed) {
+            const frameG = createSketchRect(b.x, b.y, b.w, b.h, seed, stroke, 'none', 2.2);
+            g.appendChild(frameG);
+            animateStrokes(frameG, isNew, delay, 420);
+          }
+
+          if (caption) {
+            appendMultilineText(g, {
+              cx: b.cx,
+              cy: b.y + b.h + 20,
+              text: caption,
+              maxW: Math.max(100, b.w + 24),
+              maxH: 48,
+              baseSize: 14,
+              minSize: 11.5,
+              weight: 700,
+              fill: textColor,
+              lineRatio: 1.35,
+            });
+          }
+
+          el.layerNodes.appendChild(g);
+        }
+
+        function renderBoardIcon(elem, b, seed, isNew, delay) {
+          const stroke = resolveColor(elem.color || 'blue', 'stroke');
+          const fillBg = resolveColor(elem.color || 'blue', 'fill');
+          const textColor = elem.color ? resolveColor(elem.color, 'text') : getBoardScheme().ink.text;
+          const safeUrl = sanitizeImageUrl(elem.url || elem.src || elem.href);
+          const iconName = elem.name || elem.icon || 'lightbulb';
+          const label = String(elem.label || elem.text || elem.caption || '').trim();
+          const showBg = elem.bg !== false;
+          const isCircle = elem.shape === 'circle';
+          const innerSize = Math.max(22, Math.min(b.w, b.h) * (showBg ? 0.58 : 0.92));
+
+          const g = svgEl('g', { 'data-id': elem.id, class: isNew ? 'anim-pop' : '' });
+          if (isNew) g.style.setProperty('--anim-delay', `${delay}ms`);
+
+          if (showBg) {
+            const badgeG = isCircle
+              ? createSketchEllipse(b.cx, b.cy, b.w, b.h, seed, stroke, fillBg, 2.2, false)
+              : createSketchRect(b.x, b.y, b.w, b.h, seed, stroke, fillBg, 2.2);
+            g.appendChild(badgeG);
+            animateStrokes(badgeG, isNew, delay, 380);
+          }
+
+          const fallbackG = svgEl('g', { class: 'icon-fallback' });
+          appendVectorIcon(fallbackG, iconName, b.cx, b.cy, innerSize, stroke, 2);
+          if (safeUrl) fallbackG.setAttribute('opacity', '0');
+          g.appendChild(fallbackG);
+
+          if (safeUrl) {
+            const imgNode = svgEl('image', {
+              x: b.cx - innerSize / 2,
+              y: b.cy - innerSize / 2,
+              width: innerSize,
+              height: innerSize,
+              href: safeUrl,
+              preserveAspectRatio: 'xMidYMid meet',
+              crossorigin: 'anonymous',
+            });
+            imgNode.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', safeUrl);
+            imgNode.addEventListener('error', () => {
+              imgNode.setAttribute('display', 'none');
+              fallbackG.setAttribute('opacity', '1');
+            });
+            imgNode.addEventListener('load', () => {
+              fallbackG.setAttribute('opacity', '0');
+            });
+            g.appendChild(imgNode);
+          }
+
+          if (label) {
+            appendMultilineText(g, {
+              cx: b.cx,
+              cy: b.y + b.h + 19,
+              text: label,
+              maxW: Math.max(96, b.w + 56),
+              maxH: 46,
+              baseSize: 13.5,
+              minSize: 11,
+              weight: 700,
+              fill: textColor,
+              lineRatio: 1.32,
+            });
+          }
+
+          el.layerNodes.appendChild(g);
         }
 
         /** Returns the flat list of board actions inside either a multi-action scene or a classic single-action step */
@@ -5418,7 +6550,7 @@
                 return;
               }
 
-              if (['box', 'circle', 'text', 'formula', 'arrow', 'chart', 'note'].includes(type)) {
+              if (['box', 'circle', 'text', 'formula', 'image', 'icon', 'arrow', 'chart', 'note'].includes(type)) {
                 const id = String(raw.id || `${type}_${i}_${aIdx}`);
                 if (!elements.has(id)) order.push(id);
                 elements.set(id, { ...raw, id, type, stepIndex: i, actionOrder: aIdx });
@@ -5489,6 +6621,31 @@
             const w = Math.max(160, Number(elem.w) || 460);
             const h = Math.max(120, Number(elem.h) || 240);
             return { cx: x + w / 2, cy: y + h / 2, x, y, w, h, shape: 'rect' };
+          }
+          if (elem.type === 'image') {
+            const x = Number(elem.x) || 0;
+            const y = Number(elem.y) || 0;
+            const w = Math.max(48, Number(elem.w) || 220);
+            const h = Math.max(48, Number(elem.h) || 150);
+            return { cx: x + w / 2, cy: y + h / 2, x, y, w, h, shape: 'rect' };
+          }
+          if (elem.type === 'icon') {
+            const sz = Math.max(32, Number(elem.size) || 68);
+            const w = elem.w ? Math.max(32, Number(elem.w)) : sz;
+            const h = elem.h ? Math.max(32, Number(elem.h)) : sz;
+            const cx = Number(elem.x) || 500;
+            const cy = Number(elem.y) || 260;
+            const shape = elem.shape === 'circle' ? 'circle' : 'rect';
+            return {
+              cx,
+              cy,
+              x: cx - w / 2,
+              y: cy - h / 2,
+              w,
+              h,
+              r: Math.max(w, h) / 2,
+              shape,
+            };
           }
           return elem._bounds || null;
         }
@@ -5571,7 +6728,7 @@
           if (el.boardEmptyActions) el.boardEmptyActions.hidden = !isBlankLesson;
           if (el.boardEmptyText) {
             el.boardEmptyText.textContent = isBlankLesson
-              ? 'این صفحه برای درس جدید خالی است. JSON درس را وارد کنید یا از پل هوش مصنوعی پرامپت بگیرید.'
+              ? 'این صفحه برای درس جدید خالی است. JSON درس را وارد کنید یا از بخش ادامه تدریس و پرامپت کمک بگیرید.'
               : 'تخته برای فصل جدید پاک شد — با «قدم قبلی» می‌توانید به حالت قبل برگردید';
           }
 
@@ -5706,6 +6863,12 @@
               });
               g.appendChild(mathG);
               el.layerNodes.appendChild(g);
+            } else if (elem.type === 'image') {
+              const b = getElementBounds(elem);
+              renderBoardImage(elem, b, seed, isNew, delay);
+            } else if (elem.type === 'icon') {
+              const b = getElementBounds(elem);
+              renderBoardIcon(elem, b, seed, isNew, delay);
             }
           }
 
@@ -6310,14 +7473,19 @@
           const total = state.steps.length;
           if (total === 0) {
             if (state.isPlaying) pauseAutoPlay();
-            el.stepKicker.textContent = `${state.lessonTitle || 'درس جدید'} · آماده وارد کردن JSON`;
-            const emptyMsg = 'صفحه خالی برای درس جدید باز است. روی «وارد کردن JSON درس» بزنید یا کد درس را اینجا بارگذاری کنید.';
+            el.stepKicker.textContent = `${state.lessonTitle || 'درس جدید'} · تنظیم پرامپت`;
+            const emptyMsg = 'پارامترهای تدریس را در کادر بالا تنظیم کنید، پرامپت را کپی کرده و در چت‌بات بفرستید؛ سپس پاسخ JSON را وارد کنید.';
             el.stepSay.textContent = emptyMsg;
             el.stepSay.setAttribute('dir', 'rtl');
             el.stepSay.scrollTop = 0;
             el.askCallout.hidden = true;
             el.btnPrev.disabled = true;
             el.btnNext.disabled = true;
+            el.btnNext.classList.remove('btn-primary');
+            el.btnNext.classList.add('btn-secondary');
+            el.btnNext.title = 'قدم بعدی (پیکان چپ)';
+            if (el.labelNextFull) el.labelNextFull.textContent = 'قدم بعدی';
+            if (el.labelNextShort) el.labelNextShort.textContent = 'بعدی';
             el.btnPlay.disabled = true;
             el.timelineTrack.innerHTML = '';
             el.stepList.innerHTML = '<div style="padding:18px 12px;text-align:center;color:var(--text-muted);font-size:12.5px;">هنوز گامی اضافه نشده است.</div>';
@@ -6328,6 +7496,7 @@
 
           el.btnPlay.disabled = false;
           const idx = state.currentIndex;
+          const isLastStep = idx >= total - 1;
           const step = bState.currentStep;
           const actions = getStepActions(step);
           const hasAsk = Boolean(bState.activeAsk);
@@ -6344,13 +7513,24 @@
             const q = bState.activeAsk.question || bState.activeAsk.text || '';
             renderRichMathHtml(el.askQuestion, q);
             el.askQuestion.setAttribute('dir', isRTL(q) ? 'rtl' : 'ltr');
+            if (el.btnContinueAsk) {
+              el.btnContinueAsk.hidden = isLastStep;
+            }
+            if (el.btnAnswerAsk) {
+              el.btnAnswerAsk.textContent = isLastStep ? 'ادامه تدریس و پرسش از هوش مصنوعی' : 'پاسخ و ادامه تدریس';
+            }
             if (state.isPlaying) pauseAutoPlay();
           } else {
             el.askCallout.hidden = true;
           }
 
           el.btnPrev.disabled = idx <= 0;
-          el.btnNext.disabled = idx >= total - 1;
+          el.btnNext.disabled = false;
+          el.btnNext.classList.toggle('btn-primary', isLastStep);
+          el.btnNext.classList.toggle('btn-secondary', !isLastStep);
+          el.btnNext.title = isLastStep ? 'باز کردن بخش ادامه تدریس و پرامپت' : 'قدم بعدی (پیکان چپ)';
+          if (el.labelNextFull) el.labelNextFull.textContent = isLastStep ? 'ادامه تدریس و پرامپت' : 'قدم بعدی';
+          if (el.labelNextShort) el.labelNextShort.textContent = isLastStep ? 'ادامه تدریس' : 'بعدی';
 
           // Timeline segments
           el.timelineTrack.innerHTML = '';
@@ -6605,6 +7785,221 @@
           if (el.settingsModal) el.settingsModal.classList.remove('is-open');
         }
 
+        /* ---------- Lesson Share Link (Compressed URL Hash, Zero Backend) ---------- */
+        let shareTargetPayload = null;
+        let shareBuildSeq = 0;
+
+        function bytesToBase64Url(bytes) {
+          let binary = '';
+          const chunk = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function base64UrlToBytes(b64url) {
+          const norm = String(b64url || '').replace(/-/g, '+').replace(/_/g, '/');
+          const padded = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+          const binary = atob(padded);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return bytes;
+        }
+
+        async function encodeSharedLesson(payload) {
+          const rawJson = JSON.stringify({
+            v: 1,
+            title: String(payload.title || 'درس اشتراک‌گذاری‌شده').trim() || 'درس اشتراک‌گذاری‌شده',
+            steps: payload.steps,
+            theme: payload.theme === 'dark' ? 'dark' : 'light',
+            currentIndex: Math.max(0, Math.min(payload.steps.length - 1, Number(payload.currentIndex) || 0)),
+          });
+          const rawBytes = new TextEncoder().encode(rawJson);
+          if (typeof CompressionStream === 'function') {
+            try {
+              const cs = new CompressionStream('deflate-raw');
+              const writer = cs.writable.getWriter();
+              writer.write(rawBytes);
+              writer.close();
+              const buf = await new Response(cs.readable).arrayBuffer();
+              return `d.${bytesToBase64Url(new Uint8Array(buf))}`;
+            } catch (_err) {
+              /* fallback to uncompressed UTF-8 base64url */
+            }
+          }
+          return `u.${bytesToBase64Url(rawBytes)}`;
+        }
+
+        async function decodeSharedLesson(encoded) {
+          const val = String(encoded || '').trim();
+          if (!val || val.length > 260000) {
+            throw new Error('لینک اشتراک‌گذاری نامعتبر یا بیش از حد بزرگ است.');
+          }
+          let jsonText = '';
+          if (val.startsWith('d.')) {
+            if (typeof DecompressionStream !== 'function') {
+              throw new Error('مرورگر شما از باز کردن لینک فشرده پشتیبانی نمی‌کند.');
+            }
+            const compressedBytes = base64UrlToBytes(val.slice(2));
+            const ds = new DecompressionStream('deflate-raw');
+            const writer = ds.writable.getWriter();
+            writer.write(compressedBytes);
+            writer.close();
+            const reader = ds.readable.getReader();
+            const chunks = [];
+            let total = 0;
+            const MAX_DECOMPRESSED = 2 * 1024 * 1024;
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              total += value.byteLength;
+              if (total > MAX_DECOMPRESSED) {
+                throw new Error('حجم داده لینک بیش از حد مجاز است.');
+              }
+              chunks.push(value);
+            }
+            const merged = new Uint8Array(total);
+            let offset = 0;
+            for (const c of chunks) {
+              merged.set(c, offset);
+              offset += c.byteLength;
+            }
+            jsonText = new TextDecoder().decode(merged);
+          } else if (val.startsWith('u.')) {
+            jsonText = new TextDecoder().decode(base64UrlToBytes(val.slice(2)));
+          } else {
+            throw new Error('قالب لینک اشتراک‌گذاری پشتیبانی نمی‌شود.');
+          }
+          const info = parseLessonSteps(jsonText);
+          return info;
+        }
+
+        function formatKb(bytes) {
+          const kb = bytes / 1024;
+          return `${toFaDigits(kb < 10 ? kb.toFixed(1) : Math.round(kb))} کیلوبایت`;
+        }
+
+        async function refreshShareLink() {
+          if (!shareTargetPayload || !el.shareLinkInput || !el.shareLinkMeta) return;
+          const seq = ++shareBuildSeq;
+          el.shareLinkInput.value = '';
+          el.shareLinkMeta.className = 'share-meta';
+          el.shareLinkMeta.textContent = 'در حال فشرده‌سازی و آماده‌سازی لینک...';
+          try {
+            const startAtCurrent = Boolean(el.shareIncludeStep && el.shareIncludeStep.checked);
+            const encoded = await encodeSharedLesson({
+              ...shareTargetPayload,
+              currentIndex: startAtCurrent ? shareTargetPayload.currentIndex : 0,
+            });
+            if (seq !== shareBuildSeq) return;
+            const baseUrl = window.location.href.split('#')[0];
+            const fullUrl = `${baseUrl}#lesson=${encoded}`;
+            el.shareLinkInput.value = fullUrl;
+            const urlLen = fullUrl.length;
+            const approxKb = formatKb(new TextEncoder().encode(fullUrl).byteLength);
+            if (urlLen > 6000) {
+              el.shareLinkMeta.className = 'share-meta is-warn';
+              el.shareLinkMeta.textContent = `طول لینک: ${toFaDigits(urlLen)} کاراکتر (${approxKb}). برخی پیام‌رسان‌ها ممکن است لینک‌های خیلی طولانی را کوتاه یا قطع کنند؛ در صورت نیاز فایل JSON را ارسال کنید.`;
+            } else {
+              el.shareLinkMeta.className = 'share-meta';
+              el.shareLinkMeta.textContent = `لینک آماده اشتراک‌گذاری است · ${toFaDigits(urlLen)} کاراکتر (${approxKb}).`;
+            }
+          } catch (_err) {
+            if (seq !== shareBuildSeq) return;
+            el.shareLinkMeta.className = 'share-meta is-error';
+            el.shareLinkMeta.textContent = 'ساخت لینک اشتراک‌گذاری ناموفق بود. می‌توانید فایل JSON درس را دانلود و ارسال کنید.';
+          }
+        }
+
+        function openShareModal(targetLesson = null) {
+          const payload = targetLesson
+            ? {
+                title: targetLesson.title,
+                steps: cloneSteps(targetLesson.steps),
+                theme: targetLesson.theme || state.theme,
+                currentIndex: targetLesson.currentIndex || 0,
+              }
+            : {
+                title: state.lessonTitle,
+                steps: cloneSteps(state.steps),
+                theme: state.theme,
+                currentIndex: state.currentIndex || 0,
+              };
+          if (!payload.steps || payload.steps.length === 0) {
+            showToast('ابتدا یک درس وارد کنید تا قابل اشتراک‌گذاری باشد');
+            return;
+          }
+          shareTargetPayload = payload;
+          closeDrawer();
+          if (el.shareLessonTitle) el.shareLessonTitle.textContent = payload.title || 'درس بدون عنوان';
+          if (el.shareLessonSteps) el.shareLessonSteps.textContent = `${toFaDigits(payload.steps.length)} گام`;
+          if (el.shareIncludeStep) el.shareIncludeStep.checked = false;
+          if (el.shareModal) el.shareModal.classList.add('is-open');
+          refreshShareLink();
+        }
+
+        function closeShareModal() {
+          shareBuildSeq++;
+          if (el.shareModal) el.shareModal.classList.remove('is-open');
+        }
+
+        function copyShareLink() {
+          const url = el.shareLinkInput ? el.shareLinkInput.value.trim() : '';
+          if (!url) {
+            showToast('لینک هنوز آماده نشده است');
+            return;
+          }
+          el.shareLinkInput.focus();
+          el.shareLinkInput.select();
+          el.shareLinkInput.setSelectionRange(0, url.length);
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (_err) {
+            copied = false;
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          showToast(copied ? 'لینک اشتراک‌گذاری کپی شد' : 'لینک انتخاب شد — با Ctrl+C کپی کنید');
+        }
+
+        async function loadSharedLessonFromHash() {
+          const hash = String(window.location.hash || '');
+          const match = hash.match(/#lesson=([^&]+)/);
+          if (!match) return false;
+          try {
+            const info = await decodeSharedLesson(match[1]);
+            if (!info || !info.steps || info.steps.length === 0) return false;
+            pauseAutoPlay();
+            state.activeLessonId = null;
+            library.activeLessonId = null;
+            libUi.preferredSaveFolderId = null;
+            state.lessonKey = '__imported__';
+            state.lessonTitle = info.title || 'درس اشتراک‌گذاری‌شده';
+            state.steps = cloneSteps(info.steps);
+            state.currentIndex = info.currentIndex || 0;
+            state.direction = 'jump';
+            if (info.theme === 'dark' || info.theme === 'light') {
+              state.theme = info.theme;
+              applyTheme(state.theme);
+            }
+            registerBackupOption(state.lessonTitle, state.steps.length, true);
+            syncLessonSelect();
+            syncLibraryUI();
+            resetView();
+            syncAllUI();
+            showToast(`درس اشتراک‌گذاری‌شده «${state.lessonTitle}» باز شد — برای نگهداری روی «ذخیره درس» بزنید`);
+            return true;
+          } catch (err) {
+            showToast(err?.message || 'باز کردن لینک اشتراک‌گذاری ناموفق بود');
+            return false;
+          }
+        }
+
         /* ------------------------------------------------------------------
            K. INFINITE-VECTOR PAN, ZOOM & RESET VIEW (True SVG viewBox math!)
            ------------------------------------------------------------------ */
@@ -6651,18 +8046,60 @@
         let isPanning = false;
         let panLastX = 0;
         let panLastY = 0;
+        const activeTouchPointers = new Map();
+        let pinchState = null;
+
+        function getTouchPinchMetrics() {
+          const pts = Array.from(activeTouchPointers.values());
+          if (pts.length < 2) return null;
+          const p1 = pts[0];
+          const p2 = pts[1];
+          const rect = el.boardViewport.getBoundingClientRect();
+          return {
+            dist: Math.hypot(p2.x - p1.x, p2.y - p1.y),
+            midX: (p1.x + p2.x) / 2 - rect.left,
+            midY: (p1.y + p2.y) / 2 - rect.top,
+          };
+        }
 
         el.boardViewport.addEventListener('pointerdown', (e) => {
           if (e.target && typeof e.target.closest === 'function' && e.target.closest('button, a, input, textarea, select, .board-empty-card')) return;
-          if (e.pointerType === 'touch' && state.zoom <= 1.01) return;
+          if (e.pointerType === 'touch') {
+            activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            try { el.boardViewport.setPointerCapture(e.pointerId); } catch (_) {}
+            if (activeTouchPointers.size >= 2) {
+              isPanning = false;
+              pinchState = getTouchPinchMetrics();
+              el.boardViewport.classList.add('is-panning');
+              return;
+            }
+            if (state.zoom <= 1.01) return;
+          }
           isPanning = true;
           panLastX = e.clientX;
           panLastY = e.clientY;
           el.boardViewport.classList.add('is-panning');
-          el.boardViewport.setPointerCapture(e.pointerId);
+          try { el.boardViewport.setPointerCapture(e.pointerId); } catch (_) {}
         });
 
         el.boardViewport.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch' && activeTouchPointers.has(e.pointerId)) {
+            activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (activeTouchPointers.size >= 2) {
+              const metrics = getTouchPinchMetrics();
+              if (metrics && pinchState && pinchState.dist > 8 && metrics.dist > 8) {
+                const fit = getFitScale();
+                const mdx = metrics.midX - pinchState.midX;
+                const mdy = metrics.midY - pinchState.midY;
+                state.vbCenterX -= mdx / (fit * state.zoom);
+                state.vbCenterY -= mdy / (fit * state.zoom);
+                const factor = metrics.dist / pinchState.dist;
+                zoomBy(factor, metrics.midX, metrics.midY);
+              }
+              pinchState = metrics;
+              return;
+            }
+          }
           if (!isPanning) return;
           const fit = getFitScale();
           const dx = e.clientX - panLastX;
@@ -6674,18 +8111,47 @@
           applyTransform();
         });
 
-        const endPan = () => {
+        const endPan = (e) => {
+          if (e && e.pointerType === 'touch') {
+            activeTouchPointers.delete(e.pointerId);
+            try { el.boardViewport.releasePointerCapture(e.pointerId); } catch (_) {}
+            if (activeTouchPointers.size >= 2) {
+              pinchState = getTouchPinchMetrics();
+              return;
+            }
+            pinchState = null;
+            if (activeTouchPointers.size === 1) {
+              const rem = Array.from(activeTouchPointers.values())[0];
+              if (state.zoom > 1.01) {
+                isPanning = true;
+                panLastX = rem.x;
+                panLastY = rem.y;
+                return;
+              }
+            }
+          }
           isPanning = false;
           el.boardViewport.classList.remove('is-panning');
         };
         el.boardViewport.addEventListener('pointerup', endPan);
         el.boardViewport.addEventListener('pointercancel', endPan);
 
+        // Prevent native iOS/Android page pinch-zoom inside the whiteboard canvas (without double-zooming)
+        el.boardViewport.addEventListener(
+          'touchmove',
+          (e) => {
+            if (e.target && typeof e.target.closest === 'function' && e.target.closest('.board-empty-card')) return;
+            if (e.touches && e.touches.length >= 2) e.preventDefault();
+          },
+          { passive: false }
+        );
+
         // Zoom ONLY with Ctrl/Cmd + Scroll (or trackpad pinch)
         el.boardViewport.addEventListener(
           'wheel',
           (e) => {
             if (!e.ctrlKey && !e.metaKey) return;
+            if (e.target && typeof e.target.closest === 'function' && e.target.closest('.blank-lesson-studio')) return;
             e.preventDefault();
             const rect = el.boardViewport.getBoundingClientRect();
             zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
@@ -6884,14 +8350,20 @@
             ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
             ctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
             URL.revokeObjectURL(url);
-            canvas.toBlob((pngBlob) => {
-              if (pngBlob) {
-                triggerDownload(pngBlob, `whiteboard-step-${state.currentIndex + 1}.png`);
-                showToast('فایل PNG ذخیره شد');
-              } else {
-                showToast('خروجی PNG در دسترس نبود');
-              }
-            }, 'image/png');
+            try {
+              canvas.toBlob((pngBlob) => {
+                if (pngBlob) {
+                  triggerDownload(pngBlob, `whiteboard-step-${state.currentIndex + 1}.png`);
+                  showToast('فایل PNG ذخیره شد');
+                } else {
+                  showToast('خروجی PNG به دلیل محدودیت تصویر خارجی در دسترس نیست؛ نسخه SVG دانلود می‌شود');
+                  exportSVG();
+                }
+              }, 'image/png');
+            } catch (_corsErr) {
+              showToast('به دلیل محدودیت امنیتی تصویر خارجی، فایل به‌صورت SVG ذخیره می‌شود');
+              exportSVG();
+            }
           };
           img.onerror = () => {
             URL.revokeObjectURL(url);
@@ -6923,41 +8395,118 @@
         /* ------------------------------------------------------------------
            M. ZERO-API FREE AI PROMPT BRIDGE & 100% RELIABLE COPY SYSTEM
            ------------------------------------------------------------------ */
-        function buildInitialSystemPrompt(lang) {
-          if (lang === 'en') {
-            return `You are a master university professor teaching on a persistent smart whiteboard (virtual canvas: 1000 x 560).
-Teach at a FAST, DEEP, ENGAGING pace — NEVER draw one lonely box per click and NEVER give shallow 1-sentence captions!
+        function buildInitialSystemPrompt(lang, overrideConfig = null) {
+          const cfg = { ...DEFAULT_LESSON_PROMPT_CONFIG, ...(state.lessonPromptConfig || {}), ...(overrideConfig || {}) };
+          const useLang = lang === 'en' || lang === 'fa' ? lang : cfg.lang;
+          const isSlide = cfg.style === 'slide';
+          const topicClean = String(cfg.topic || '').trim();
+          const notesClean = String(cfg.notes || '').trim();
+
+          const stepMetaMap = {
+            xs: {
+              faCount: '۱۰ تا ۱۲',
+              enCount: '10 to 12',
+              faHint: '۱ حرکت ساده در هر گام · حدود ۱۰ تا ۱۲ گام.',
+              faRule: 'گام‌ها خیلی کوچک و میکرو باشند (در هر گام فقط ۱ حرکت ساده) و توضیح "say" کوتاه و بسیار شفاف (۲ تا ۳ جمله) باشد تا یادگیری کاملاً آهسته و بدون فشار پیش برود.',
+              enRule: 'Break the lesson into micro steps (1 simple action per step) with crisp, gentle explanations (2 to 3 sentences per "say") so the learner absorbs one tiny piece at a time.',
+            },
+            small: {
+              faCount: '۸ تا ۱۰',
+              enCount: '8 to 10',
+              faHint: '۱ تا ۲ حرکت در هر گام · حدود ۸ تا ۱۰ گام.',
+              faRule: 'گام‌ها کوچک و جزءبه‌جزء باشند (در هر گام ۱ تا ۲ حرکت ساده) و توضیح "say" روان و متمرکز (۲ تا ۴ جمله) باشد تا هر ایده کاملاً جا بیفتد.',
+              enRule: 'Break the lesson into small, bite-sized steps (1 to 2 actions per step) with gentle, crystal-clear explanations (2 to 4 sentences per "say").',
+            },
+            medium: {
+              faCount: '۵ تا ۷',
+              enCount: '5 to 7',
+              faHint: '۲ تا ۴ حرکت مرتبط در هر گام · حدود ۵ تا ۷ گام.',
+              faRule: 'در هر گام، ۲ تا ۴ رسم مرتبط را در آرایه "actions": [...] کنار هم گروه کن و در "say" یک پاراگراف صمیمی و عمیق ۴ تا ۶ جمله‌ای (چرایی، منطق و نکته طلایی) بنویس.',
+              enRule: 'Group 2 to 4 related drawings together inside each step\'s "actions" array with a rich, conversational 4–6 sentence "say" paragraph explaining mechanism, intuition, and takeaways.',
+            },
+            large: {
+              faCount: '۳ تا ۵',
+              enCount: '3 to 5',
+              faHint: '۴ تا ۵ حرکت در هر گام · حدود ۳ تا ۵ گام.',
+              faRule: 'گام‌ها بزرگ و جامع باشند (در هر گام ۴ تا ۵ حرکت هماهنگ در آرایه "actions") و توضیح "say" عمیق و کامل (۵ تا ۷ جمله) باشد که کل تصویر موضوع را منتقل کند.',
+              enRule: 'Group each step into a rich, big scene (4 to 5 coordinated actions per step) with a deep, comprehensive 5–7 sentence "say" paragraph covering intuition, details, and connections.',
+            },
+            xl: {
+              faCount: '۲ تا ۳',
+              enCount: '2 to 3',
+              faHint: '۵ تا ۶ حرکت جامع در هر گام · حدود ۲ تا ۳ گام.',
+              faRule: 'گام‌ها خیلی بزرگ و فشرده باشند (در هر گام ۵ تا ۶ حرکت کلیدی در آرایه "actions") و در "say" یک توضیح کامل و جمع‌بندی‌شده (۶ تا ۸ جمله) ارائه بده تا کل مبحث سریع و یکپارچه پوشش داده شود.',
+              enRule: 'Pack each step into a dense, master-summary scene (5 to 6 coordinated actions per step) with a thorough 6–8 sentence "say" paragraph synthesizing the whole concept rapidly.',
+            },
+          };
+          const chosenMeta = stepMetaMap[cfg.stepSize] || stepMetaMap.medium;
+          const hasExplicitCount = STEP_COUNT_VALUES.includes(String(cfg.stepCount)) && String(cfg.stepCount) !== 'auto';
+          const chosenCountEn = hasExplicitCount ? `exactly ${cfg.stepCount}` : chosenMeta.enCount;
+          const chosenCountFa = hasExplicitCount ? `دقیقاً ${toFaDigits(cfg.stepCount)}` : chosenMeta.faCount;
+          const iconNamesSample = 'cpu, memory, database, server, cloud, network, wifi, globe, lock, shield, key, code, terminal, bug, rocket, zap, atom, flask, dna, brain, heart, leaf, sun, moon, star, target, compass, layers, chart, book, lightbulb, warning, check, clock, gear, users, user, folder, file, search, message, mail, cart, dollar, trophy, flag, home, battery, camera, music, magnet, scale, microscope, image';
+
+          if (useLang === 'en') {
+            const paceRule = chosenMeta.enRule;
+
+            const styleRule = isSlide
+              ? 'SLIDE MODE (MUST OBEY): Treat EVERY step as a clean, standalone slide! Put `{ "type": "clear" }` as the FIRST action inside every step after step 1 (from step 2 onward) so the previous slide clears completely and the new slide starts fresh with a neat layout.'
+              : 'WHITEBOARD MODE (CUMULATIVE): Keep existing elements on the whiteboard and build the diagram progressively across steps. Reference previous elements by their exact "id" when connecting arrows/notes/highlights. Only emit `{ "type": "clear" }` when the board is genuinely full.';
+
+            const levelRule =
+              cfg.level === 'beginner'
+                ? 'Audience level: Complete beginner — avoid unexplained jargon, define terms gently, and build from everyday intuition.'
+                : cfg.level === 'advanced'
+                  ? 'Audience level: Advanced / specialist — use precise terminology, rigorous reasoning, edge cases, and deeper trade-offs.'
+                  : 'Audience level: Intermediate / university student — balance clear intuition with solid technical rigor.';
+
+            const extras = [];
+            if (cfg.includeExamples) extras.push('Include concrete real-world analogies or numerical examples.');
+            if (cfg.includeFormulas) extras.push('MathJax & LaTeX formulas are fully supported anywhere (box, circle, text, note, formula, "say", "ask"): use $...$ or $$...$$ or `"type": "formula"`. Always double-escape backslashes in JSON strings (e.g. "\\\\frac{a}{b}", "\\\\sqrt{x}").');
+            if (cfg.includeImages) extras.push(`Visual images & PNG/vector icons are supported! Use \`"type": "image"\` with a real, direct \`https://\` image URL (never invent broken/fake links) and \`"type": "icon"\` with either a direct PNG/SVG \`"url"\` (e.g. clean icons from jsDelivr/OpenMoji/Twemoji/Icons8) OR a built-in \`"name"\` (${iconNamesSample}) for guaranteed crisp offline rendering. Always give icons/images a clear short \`"label"\` or \`"caption"\` when helpful.`);
+            if (cfg.includeCharts) extras.push('Include at least one comparative bar or line chart (`"type": "chart"`) where data or trends help clarify the idea.');
+            extras.push(
+              cfg.includeAsk
+                ? 'End the final step with an `"ask"` action posing a thought-provoking question to check deep understanding.'
+                : 'Do NOT include an `"ask"` quiz action; close smoothly with a concise summary takeaway.'
+            );
+            if (notesClean) extras.push(`Additional preferences: ${notesClean}`);
+
+            const topicClosing = topicClean
+              ? `Now teach this topic strictly following the rules above:\nTopic: "${topicClean}"\nDeliver the output ONLY inside a \`\`\`json ... \`\`\` code block.`
+              : `Now teach the topic I write next strictly following the rules above and deliver the output ONLY inside a \`\`\`json ... \`\`\` code block.`;
+
+            const mediaSchemaEn = cfg.includeImages
+              ? `- image: { "type": "image", "id": "img1", "x": 660, "y": 110, "w": 240, "h": 150, "url": "https://...direct-image-url...", "fit": "contain"|"cover", "caption": "Short caption", "color": "blue" }\n- icon: { "type": "icon", "id": "ic1", "x": 160, "y": 320, "size": 68, "name": "cpu", "url": "optional-https-png-url", "shape": "rect"|"circle", "label": "Short label", "color": "teal" }\n`
+              : '';
+
+            return `You are a master professor teaching on a smart whiteboard (virtual canvas: 1000 x 560).
+${levelRule}
 
 CRITICAL OUTPUT FORMAT (MUST OBEY):
 - Wrap your entire response inside a SINGLE Markdown code block starting with \`\`\`json and ending with \`\`\` so it can be copied in one click.
 - Do NOT write any greeting, explanation, or extra text before or after the code block.
 
-GROUPED SCENE & DEEP TEACHING RULES:
-1. Return a "steps" array of 3 to 6 rich scenes per reply.
-2. Each step MUST group 2 to 5 related drawings together inside an "actions": [...] array (for example: draw 2 boxes + their connecting arrow together, OR a sticky note + bar chart + highlight together). They animate rapidly in sequence like a real professor sketching a complete idea.
-3. In "say", write a FULL, RICH, conversational teaching paragraph (4 to 6 sentences) explaining:
-   - WHY the concept works (mechanism / intuition)
-   - A concrete real-world analogy or numbers
-   - One golden takeaway or common misconception to avoid
-4. Keep text INSIDE shapes short (max 4 words per line; use \\n for a 2nd short line).
-5. Give each step a concise "title" summarizing the scene.
-6. Spread elements cleanly inside x: 40..960, y: 40..520 with zero overlap.
-7. Allowed colors: blue, green, amber, red, purple, teal, slate, ink.
-8. MathJax & LaTeX formulas are fully supported anywhere on the whiteboard (box, circle, text, note, formula) and in "say"/"ask": use inline $...$ or block $$...$$, or the dedicated "formula" action type. Remember to double-escape backslashes inside JSON strings (e.g. "\\\\frac{a}{b}", "\\\\sqrt{x}", "\\\\sum_{i=1}^n").
-9. End the lesson with an "ask" action (inside the final step's "actions") to challenge deep understanding. Only emit "clear" when the board is truly full.
+TEACHING MODE & PACING RULES:
+1. Return a "steps" array of ${chosenCountEn} steps.
+2. ${styleRule}
+3. ${paceRule}
+4. Keep text INSIDE shapes short (max 4 words per line; use \\n for a 2nd short line). Give each step a concise "title".
+5. Spread elements cleanly inside x: 40..960, y: 40..520 with zero overlap.
+6. Allowed colors: blue, green, amber, red, purple, teal, slate, ink.
+${extras.map((line, i) => `${i + 7}. ${line}`).join('\n')}
 
 JSON Scene Format:
 {
-  "title": "Lesson title",
+  "title": "${topicClean ? topicClean.replace(/"/g, "'") : 'Lesson title'}",
   "steps": [
     {
-      "title": "Scene title",
+      "title": "Step title",
       "actions": [
-        { "type": "box", "id": "b1", "x": 60, "y": 110, "w": 170, "h": 92, "text": "Short label", "color": "blue" },
+        ${isSlide ? '{ "type": "text", "id": "t1", "x": 500, "y": 48, "size": 26, "text": "Slide 1 title", "color": "ink" },\n        ' : ''}{ "type": "box", "id": "b1", "x": 60, "y": 110, "w": 170, "h": 92, "text": "Short label", "color": "blue" },
         { "type": "box", "id": "b2", "x": 320, "y": 110, "w": 170, "h": 92, "text": "Connected idea", "color": "green" },
         { "type": "arrow", "id": "a1", "from": "b1", "to": "b2", "label": "causes", "color": "green" }
       ],
-      "say": "A complete, deep, friendly 4–6 sentence teaching paragraph explaining why, giving a real-world analogy, and highlighting a golden rule..."
+      "say": "Clear, engaging explanation tailored to the chosen pace and audience level..."
     }
   ]
 }
@@ -6967,51 +8516,79 @@ Supported action types inside "actions":
 - formula: { "type": "formula", "id": "eq1", "x": 500, "y": 230, "size": 24, "text": "$$E = mc^2$$", "color": "blue", "boxed": true }
 - box: { "type": "box", "id": "b1", "x": 60, "y": 110, "w": 170, "h": 92, "text": "Label", "color": "blue" }
 - circle: { "type": "circle", "id": "c1", "x": 360, "y": 156, "r": 64, "text": "Node", "color": "teal" }
-- arrow: { "type": "arrow", "id": "a1", "from": "b1", "to": "c1", "label": "flow", "color": "green" }
+${mediaSchemaEn}- arrow: { "type": "arrow", "id": "a1", "from": "b1", "to": "c1", "label": "flow", "color": "green" }
 - chart: { "type": "chart", "id": "ch1", "chartType": "bar"|"line", "x": 320, "y": 235, "w": 620, "h": 270, "title": "Comparison", "data": [{"label":"A","value":90,"color":"green"}] }
 - highlight: { "type": "highlight", "target": "b1", "color": "amber" }
 - ring: { "type": "ring", "target": "c1", "color": "purple" }
 - strike: { "type": "strike", "target": "b1", "color": "red" }
-- note: { "type": "note", "id": "n1", "target": "b1", "dx": 0, "dy": 150, "text": "Short analogy", "color": "amber" }
+- note: { "type": "note", "id": "n1", "target": "b1", "dx": 0, "dy": 150, "text": "Short note", "color": "amber" }
 - ask: { "type": "ask", "question": "Thought-provoking question?" }
 - clear: { "type": "clear" }
 
-Now teach the topic I write next and deliver the output strictly inside a \`\`\`json ... \`\`\` code block.`;
+${topicClosing}`;
           }
 
-          return `تو یک استاد دانشگاه درجه یک و خوش‌بیان هستی که روی یک تخته هوشمند (مختصات مجازی 1000x560) تدریس عمیق، سریع و جذاب انجام می‌دهی.
-هرگز هر شکل را در یک گامِ جداگانه و کند نکش و هرگز توضیح تک‌جمله‌ای و سطحی نده!
+          const paceRuleFa = chosenMeta.faRule;
+
+          const styleRuleFa = isSlide
+            ? 'حالت اسلایدگونه (الزام قطعی): هر گام را مثل یک اسلاید مستقل و تمیز طراحی کن! از گام دوم به بعد، حتماً اولین آیتم آرایه "actions" را `{ "type": "clear" }` بگذار تا تخته پاک شود و اسلاید جدید با چیدمان تازه و مرتب نمایش داده شود.'
+            : 'حالت تخته‌ای / تجمعی: المان‌های قبلی را روی تخته نگه دار و تدریس را به‌صورت لایه‌لایه روی هم بساز. به المان‌های قبلی با همان "id" دقیقشان ارجاع بده و فقط وقتی تخته واقعاً پر شد از `{ "type": "clear" }` استفاده کن.';
+
+          const levelRuleFa =
+            cfg.level === 'beginner'
+              ? 'سطح مخاطب: مبتدی — از اصطلاحات پیچیده بدون تعریف پرهیز کن و با بیان کاملاً ساده از پایه شروع کن.'
+              : cfg.level === 'advanced'
+                ? 'سطح مخاطب: پیشرفته — با دقت فنی بالا، نکات ظریف، استدلال عمیق و حالت‌های مرزی تدریس کن.'
+                : 'سطح مخاطب: متوسط / دانشجویی — تعادل خوبی بین شهود ساده و دقت علمی برقرار کن.';
+
+          const extrasFa = [];
+          if (cfg.includeExamples) extrasFa.push('در توضیحات حتماً مثال یا تشبیه واقعی و ملموس (یا مقایسه عددی) بیاور.');
+          if (cfg.includeFormulas) extrasFa.push('پشتیبانی کامل از فرمول‌های ریاضی، فیزیک و شیمی (MathJax): در متن باکس‌ها، یادداشت‌ها، "say" و "ask" می‌توانی از $...$ یا $$...$$ یا المان `"type": "formula"` استفاده کنی. بک‌اسلش‌های LaTeX را در JSON حتماً دوتایی بنویس (مثل "\\\\frac{a}{b}" یا "\\\\sqrt{x}").');
+          if (cfg.includeImages) extrasFa.push(`پشتیبانی از عکس اینترنتی و آیکون‌های PNG/وکتور زیبا: برای تصاویر واقعی و مفهومی از \`"type": "image"\` با لینک مستقیم و معتبر \`https://\` (هرگز لینک ساختگی یا خراب ننویس) و برای آیکون‌ها از \`"type": "icon"\` با لینک PNG/SVG مستقیم (\`"url"\`) یا یکی از آیکون‌های داخلی آماده (\`"name"\` مانند: ${iconNamesSample}) استفاده کن تا حتی بدون اینترنت هم زیبا و شارپ نمایش داده شوند.`);
+          if (cfg.includeCharts) extrasFa.push('حداقل یک نمودار میله‌ای یا خطی مقایسه‌ای (`"type": "chart"`) در جای مناسب اضافه کن.');
+          extrasFa.push(
+            cfg.includeAsk
+              ? 'در پایان آخرین گام یک action از نوع `"ask"` بگذار تا درک عمیق دانشجو را به چالش بکشی.'
+              : 'سؤال چالشی `"ask"` نگذار و درس را با یک جمع‌بندی کوتاه و کاربردی تمام کن.'
+          );
+          if (notesClean) extrasFa.push(`نکات و خواسته‌های اضافی: ${notesClean}`);
+
+          const topicClosingFa = topicClean
+            ? `اکنون این موضوع را دقیقاً طبق قوانین بالا تدریس کن و خروجی JSON را فقط داخل یک باکس کد \`\`\`json ... \`\`\` تحویل بده:\nموضوع درس: «${topicClean}»`
+            : `اکنون موضوعی که در ادامه می‌نویسم را دقیقاً طبق قوانین بالا تدریس کن و خروجی JSON را فقط داخل یک باکس کد \`\`\`json ... \`\`\` تحویل بده.`;
+
+          const mediaSchemaFa = cfg.includeImages
+            ? `- image: { "type": "image", "id": "img1", "x": 660, "y": 110, "w": 240, "h": 150, "url": "https://...لینک-مستقیم-تصویر...", "fit": "contain"|"cover", "caption": "توضیح کوتاه", "color": "blue" }\n- icon: { "type": "icon", "id": "ic1", "x": 160, "y": 320, "size": 68, "name": "cpu", "url": "لینک-اختیاری-PNG", "shape": "rect"|"circle", "label": "برچسب کوتاه", "color": "teal" }\n`
+            : '';
+
+          return `تو یک استاد دانشگاه درجه یک و خوش‌بیان هستی که روی یک تخته هوشمند (مختصات مجازی 1000x560) تدریس می‌کنی.
+${levelRuleFa}
 
 الزام قطعی نحوه تحویل خروجی (بسیار مهم):
 - حتماً و همیشه کل کد JSON را داخل یک باکس کد (Code Block) با \`\`\`json در ابتدا و \`\`\` در انتها تحویل بده تا با یک کلیک قابل کپی باشد.
 - هیچ متن اضافی، سلام، مقدمه یا توضیحی بیرون از باکس کد ننویس!
 
-قوانین طلایی ریتم و عمق تدریس:
-۱. خروجی شامل آرایه "steps" با ۳ تا ۶ گام (صحنه) پرمغز باشد.
-۲. در هر گام، چند رسم مرتبط را در آرایه "actions": [...] کنار هم گروه کن (معمولاً ۲ تا ۵ حرکت در هر گام؛ مثلاً ۲ باکس + فلش بینشان با هم، یا نمودار + یادداشت + هایلایت با هم). این‌طوری دانشجو به‌جای کلیک‌های خسته‌کننده، مثل کلاس واقعی کل ایده را یکجا روی تخته می‌بیند!
-۳. در فیلد "say" برای هر گام، یک پاراگراف کامل، صمیمی و عمیق فارسی (۴ تا ۶ جمله) بنویس که حتماً شامل این سه بخش باشد:
-   - چرایی و منطق اصلی موضوع
-   - یک مثال یا تشبیه ملموس واقعی (یا عدد مقایسه‌ای)
-   - یک نکته طلایی یا اصلاح یک اشتباه رایج
-۴. متن داخل باکس‌ها و دایره‌ها کوتاه بماند (حداکثر ۴ کلمه در هر خط؛ برای خط دوم از \\n استفاده کن).
-۵. برای هر گام یک عنوان کوتاه "title" بنویس.
-۶. المان‌ها را بدون هم‌پوشانی داخل محدوده x: 40..960 و y: 40..520 بچین.
-۷. رنگ‌های مجاز: blue, green, amber, red, purple, teal, slate, ink.
-۸. پشتیبانی کامل از فرمول‌های ریاضی، فیزیک و شیمی (MathJax): در متن باکس‌ها، یادداشت‌ها، توضیحات "say" و سؤال چالشی می‌توانی از LaTeX با $...$ (درون‌خطی) یا $$...$$ (مجزا) استفاده کنی، یا یک المان مستقل از نوع "formula" بسازی. نکته مهم JSON: بک‌اسلش‌های LaTeX را در JSON حتماً دوتایی بنویس (مثل "\\\\frac{a}{b}" یا "\\\\sqrt{x}").
-۹. در پایان، یک action از نوع "ask" بگذار تا درک عمیق دانشجو را به چالش بکشی. فقط وقتی تخته واقعاً پر شد از "clear" استفاده کن.
+قوانین سبک تدریس و اندازه گام‌ها:
+۱. خروجی شامل آرایه "steps" با ${chosenCountFa} گام باشد.
+۲. ${styleRuleFa}
+۳. ${paceRuleFa}
+۴. متن داخل باکس‌ها و دایره‌ها کوتاه بماند (حداکثر ۴ کلمه در هر خط؛ برای خط دوم از \\n استفاده کن) و برای هر گام یک عنوان کوتاه "title" بنویس.
+۵. المان‌ها را بدون هم‌پوشانی داخل محدوده x: 40..960 و y: 40..520 بچین.
+۶. رنگ‌های مجاز: blue, green, amber, red, purple, teal, slate, ink.
+${extrasFa.map((line, i) => `${toFaDigits(i + 7)}. ${line}`).join('\n')}
 
 نمونه ساختار دقیق:
 {
-  "title": "عنوان درس",
+  "title": "${topicClean ? topicClean.replace(/"/g, "'") : 'عنوان درس'}",
   "steps": [
     {
-      "title": "عنوان صحنه",
+      "title": "عنوان گام",
       "actions": [
-        { "type": "box", "id": "b1", "x": 60, "y": 110, "w": 170, "h": 92, "text": "مفهوم اول", "color": "blue" },
+        ${isSlide ? '{ "type": "text", "id": "t1", "x": 500, "y": 48, "size": 26, "text": "عنوان اسلاید اول", "color": "ink" },\n        ' : ''}{ "type": "box", "id": "b1", "x": 60, "y": 110, "w": 170, "h": 92, "text": "مفهوم اول", "color": "blue" },
         { "type": "box", "id": "b2", "x": 320, "y": 110, "w": 170, "h": 92, "text": "مفهوم دوم", "color": "green" },
         { "type": "arrow", "id": "a1", "from": "b1", "to": "b2", "label": "رابطه", "color": "green" }
       ],
-      "say": "یک پاراگراف کامل، عمیق و محاوره‌ای (۴ تا ۶ جمله) شامل چرایی، مثال واقعی و نکته طلایی..."
+      "say": "توضیح شفاف و آموزشی متناسب با سبک تدریس، سطح مخاطب و اندازه گام انتخاب‌شده..."
     }
   ]
 }
@@ -7021,7 +8598,7 @@ Now teach the topic I write next and deliver the output strictly inside a \`\`\`
 - formula: { "type": "formula", "id": "eq1", "x": 500, "y": 230, "size": 24, "text": "$$E = mc^2$$", "color": "blue", "boxed": true }
 - box: { "type": "box", "id": "b1", "x": 60, "y": 110, "w": 170, "h": 92, "text": "برچسب کوتاه", "color": "blue" }
 - circle: { "type": "circle", "id": "c1", "x": 360, "y": 156, "r": 64, "text": "گره", "color": "teal" }
-- arrow: { "type": "arrow", "id": "a1", "from": "b1", "to": "c1", "label": "رابطه", "color": "green" }
+${mediaSchemaFa}- arrow: { "type": "arrow", "id": "a1", "from": "b1", "to": "c1", "label": "رابطه", "color": "green" }
 - chart: { "type": "chart", "id": "ch1", "chartType": "bar"|"line", "x": 320, "y": 235, "w": 620, "h": 270, "title": "مقایسه", "data": [{"label":"A","value":90,"color":"green"}] }
 - highlight: { "type": "highlight", "target": "b1", "color": "amber" }
 - ring: { "type": "ring", "target": "c1", "color": "purple" }
@@ -7030,18 +8607,83 @@ Now teach the topic I write next and deliver the output strictly inside a \`\`\`
 - ask: { "type": "ask", "question": "سؤال چالشی؟" }
 - clear: { "type": "clear" }
 
-اکنون موضوعی که در ادامه می‌نویسم را دقیقاً با همین ریتم گروهی و تدریس عمیق اجرا کن و خروجی JSON را فقط داخل یک باکس کد \`\`\`json ... \`\`\` تحویل بده.`;
+${topicClosingFa}`;
+        }
+
+        function syncLessonPromptStudioUI() {
+          const cfg = state.lessonPromptConfig;
+          if (!cfg) return;
+          if (el.lpTopic && el.lpTopic.value !== cfg.topic) el.lpTopic.value = cfg.topic;
+          if (el.lpCount && el.lpCount.value !== String(cfg.stepCount || 'auto')) el.lpCount.value = String(cfg.stepCount || 'auto');
+          if (el.lpNotes && el.lpNotes.value !== cfg.notes) el.lpNotes.value = cfg.notes;
+          if (el.lpLevel) el.lpLevel.value = cfg.level;
+          if (el.lpIncludeExamples) el.lpIncludeExamples.checked = Boolean(cfg.includeExamples);
+          if (el.lpIncludeFormulas) el.lpIncludeFormulas.checked = Boolean(cfg.includeFormulas);
+          if (el.lpIncludeImages) el.lpIncludeImages.checked = Boolean(cfg.includeImages);
+          if (el.lpIncludeAsk) el.lpIncludeAsk.checked = Boolean(cfg.includeAsk);
+          if (el.lpIncludeCharts) el.lpIncludeCharts.checked = Boolean(cfg.includeCharts);
+
+          document.querySelectorAll('[data-lp-style]').forEach((btn) => {
+            const active = btn.getAttribute('data-lp-style') === cfg.style;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-checked', String(active));
+          });
+          if (el.lpStyleHint) {
+            el.lpStyleHint.textContent =
+              cfg.style === 'slide'
+                ? 'هر گام تخته پاک می‌شود و اسلاید جدید با چیدمان تازه می‌آید.'
+                : 'المان‌ها روی تخته می‌مانند و درس به‌صورت لایه‌لایه ساخته می‌شود.';
+          }
+
+          const stepSizeDesc = {
+            xs: { move: '۱ حرکت ساده در هر گام', autoRange: 'حدود ۱۰ تا ۱۲ گام' },
+            small: { move: '۱ تا ۲ حرکت در هر گام', autoRange: 'حدود ۸ تا ۱۰ گام' },
+            medium: { move: '۲ تا ۴ حرکت مرتبط در هر گام', autoRange: 'حدود ۵ تا ۷ گام' },
+            large: { move: '۴ تا ۵ حرکت در هر گام', autoRange: 'حدود ۳ تا ۵ گام' },
+            xl: { move: '۵ تا ۶ حرکت جامع در هر گام', autoRange: 'حدود ۲ تا ۳ گام' },
+          };
+          document.querySelectorAll('[data-lp-step-size]').forEach((btn) => {
+            const active = btn.getAttribute('data-lp-step-size') === cfg.stepSize;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-checked', String(active));
+          });
+          if (el.lpStepSizeHint) {
+            const desc = stepSizeDesc[cfg.stepSize] || stepSizeDesc.medium;
+            const hasCount = STEP_COUNT_VALUES.includes(String(cfg.stepCount)) && String(cfg.stepCount) !== 'auto';
+            el.lpStepSizeHint.textContent = hasCount
+              ? `${desc.move} · تعداد ثابت: ${toFaDigits(cfg.stepCount)} گام.`
+              : `${desc.move} · ${desc.autoRange}.`;
+          }
+
+          document.querySelectorAll('[data-lp-lang]').forEach((btn) => {
+            const active = btn.getAttribute('data-lp-lang') === cfg.lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-checked', String(active));
+          });
+          if (el.promptLangFa && el.promptLangEn) {
+            el.promptLangFa.classList.toggle('is-active', state.promptLang === 'fa');
+            el.promptLangEn.classList.toggle('is-active', state.promptLang === 'en');
+          }
+
+          if (el.lpPreviewWrap && el.lpPreviewWrap.classList.contains('is-open') && el.lpPreviewTextarea) {
+            el.lpPreviewTextarea.value = buildInitialSystemPrompt(cfg.lang, cfg);
+          }
         }
 
         function buildFollowUpPrompt() {
           const bState = computeBoardState(state.steps, state.currentIndex);
           const studentText = el.studentReplyInput.value.trim();
+          const cfg = state.lessonPromptConfig || DEFAULT_LESSON_PROMPT_CONFIG;
+          const isSlide = cfg.style === 'slide';
+          const hasExplicitCount = STEP_COUNT_VALUES.includes(String(cfg.stepCount)) && String(cfg.stepCount) !== 'auto';
+          const allowImages = cfg.includeImages !== false;
           const items = bState.order.map((id) => {
             const e = bState.elements.get(id);
             const summary = { id: e.id, type: e.type };
-            const txt = e.type === 'formula' ? getFormulaText(e) : e.text;
+            const txt = e.type === 'formula' ? getFormulaText(e) : (e.text || e.caption || e.label);
             if (txt) summary.text = String(txt).replace(/\r?\n/g, ' / ');
             if (e.title) summary.title = e.title;
+            if (e.type === 'icon' && e.name) summary.name = e.name;
             if (e.from && e.to) {
               summary.from = e.from;
               summary.to = e.to;
@@ -7058,8 +8700,15 @@ Now teach the topic I write next and deliver the output strictly inside a \`\`\`
           const boardJson = JSON.stringify(items, null, 2);
 
           if (state.promptLang === 'en') {
-            return `Continue teaching on the SAME persistent 1000x560 whiteboard. Do NOT erase existing elements unless the board is full.
-Group related board edits together in "actions": [...] (2 to 5 actions per step) and pair each step with a rich, deep 4–6 sentence "say" paragraph (mechanism + real-world analogy + golden tip). Reference existing elements by their exact "id". MathJax formulas ($...$, $$...$$, or "type": "formula") are supported with double-escaped backslashes in JSON.${lastQuestion}
+            const modeLine = isSlide
+              ? 'Continue teaching in SLIDE MODE: start each new step with `{ "type": "clear" }` so every step is a clean standalone slide.'
+              : 'Continue teaching on the SAME persistent 1000x560 whiteboard. Do NOT erase existing elements unless the board is full.';
+            const mediaLine = allowImages
+              ? ' Images (`"type": "image"` with real `https://` URL) and icons (`"type": "icon"` with PNG `"url"` or built-in `"name"` like cpu, database, atom, lightbulb, target, rocket) are also supported.'
+              : '';
+            const countEn = hasExplicitCount ? `exactly ${cfg.stepCount} rich scenes` : '2 to 4 rich scenes';
+            return `${modeLine}
+Group related board edits together in "actions": [...] (2 to 5 actions per step) and pair each step with a rich, deep 4–6 sentence "say" paragraph (mechanism + real-world analogy + golden tip). Reference existing elements by their exact "id". MathJax formulas ($...$, $$...$$, or "type": "formula") are supported with double-escaped backslashes in JSON.${mediaLine}${lastQuestion}
 
 Currently visible elements on the board:
 ${boardJson}
@@ -7067,12 +8716,19 @@ ${boardJson}
 Student's reply / question:
 "${studentText || 'Please continue explaining the next concept deeply on this board.'}"
 
-CRITICAL: Return ONLY valid JSON { "steps": [ { "title": "...", "actions": [ ... ], "say": "..." } ] } (2 to 4 rich scenes) wrapped strictly inside a SINGLE Markdown code block (\`\`\`json ... \`\`\`), with NO extra text before or after the code block.`;
+CRITICAL: Return ONLY valid JSON { "steps": [ { "title": "...", "actions": [ ... ], "say": "..." } ] } (${countEn}) wrapped strictly inside a SINGLE Markdown code block (\`\`\`json ... \`\`\`), with NO extra text before or after the code block.`;
           }
 
-          return `ادامه تدریس روی همان تخته فعلی (مختصات 1000x560). لطفاً تخته را پاک نکن مگر اینکه واقعاً فضا تمام شده باشد!
+          const modeLineFa = isSlide
+            ? 'ادامه تدریس در حالت اسلایدگونه: اولین حرکت هر گام جدید را `{ "type": "clear" }` بگذار تا هر گام یک اسلاید مستقل و تمیز باشد.'
+            : 'ادامه تدریس روی همان تخته فعلی (مختصات 1000x560). لطفاً تخته را پاک نکن مگر اینکه واقعاً فضا تمام شده باشد!';
+          const mediaLineFa = allowImages
+            ? ' همچنین عکس اینترنتی (`"type": "image"` با لینک مستقیم `https://`) و آیکون PNG/داخلی (`"type": "icon"` با `"url"` یا `"name"` مثل cpu, database, atom, lightbulb, target, rocket) پشتیبانی می‌شود.'
+            : '';
+          const countFa = hasExplicitCount ? `دقیقاً ${toFaDigits(cfg.stepCount)} گام غنی` : '۲ تا ۴ گام غنی';
+          return `${modeLineFa}
 به المان‌های موجود با همان "id" دقیقشان ارجاع بده (با highlight، ring، strike، note یا شکل/فلش/فرمول جدید در فضای خالی).
-حرکت‌های مرتبط را در هر گام داخل "actions": [...] گروه کن (۲ تا ۵ حرکت در هر گام) و در فیلد "say" به‌جای توضیح تک‌جمله‌ای، یک پاراگراف کامل و عمیق ۴ تا ۶ جمله‌ای (با چرایی، مثال واقعی و نکته طلایی) بنویس. فرمول‌های MathJax ($...$، $$...$$ یا "type": "formula") با بک‌اسلش دوتایی (\\\\) پشتیبانی می‌شوند.${lastQuestion}
+حرکت‌های مرتبط را در هر گام داخل "actions": [...] گروه کن (۲ تا ۵ حرکت در هر گام) و در فیلد "say" به‌جای توضیح تک‌جمله‌ای، یک پاراگراف کامل و عمیق ۴ تا ۶ جمله‌ای (با چرایی، مثال واقعی و نکته طلایی) بنویس. فرمول‌های MathJax ($...$، $$...$$ یا "type": "formula") با بک‌اسلش دوتایی (\\\\) پشتیبانی می‌شوند.${mediaLineFa}${lastQuestion}
 
 المان‌های فعلی روی تخته:
 ${boardJson}
@@ -7080,7 +8736,7 @@ ${boardJson}
 پاسخ یا سؤال دانشجو:
 «${studentText || 'لطفاً مفهوم بعدی را عمیق و کامل روی همین تخته ادامه بده.'}»
 
-الزام قطعی: فقط یک JSON معتبر به شکل { "steps": [ { "title": "...", "actions": [ ... ], "say": "..." } ] } (۲ تا ۴ گام غنی) تولید کن و حتماً کل آن را داخل یک باکس کد (\`\`\`json ... \`\`\`) تحویل بده؛ هیچ متن یا توضیحی بیرون از باکس کد ننویس!`;
+الزام قطعی: فقط یک JSON معتبر به شکل { "steps": [ { "title": "...", "actions": [ ... ], "say": "..." } ] } (${countFa}) تولید کن و حتماً کل آن را داخل یک باکس کد (\`\`\`json ... \`\`\`) تحویل بده؛ هیچ متن یا توضیحی بیرون از باکس کد ننویس!`;
         }
 
         function revealAndCopyText(text, label, anchorEl = null) {
@@ -8428,7 +10084,18 @@ ${boardJson}
                 openFvModal('deleteLesson', lesson.id);
               });
 
-              tools.append(btnRen, btnMove, btnDel);
+              const btnShare = document.createElement('button');
+              btnShare.type = 'button';
+              btnShare.className = 'fv-icon-btn';
+              btnShare.title = 'اشتراک‌گذاری با لینک';
+              btnShare.setAttribute('aria-label', 'اشتراک‌گذاری درس با لینک');
+              btnShare.appendChild(createSvgIcon(['M18 5a3 3 0 1 0 0 .01', 'M6 12a3 3 0 1 0 0 .01', 'M18 19a3 3 0 1 0 0 .01', 'M8.59 13.51l6.83 3.98', 'M15.41 6.51l-6.82 3.98']));
+              btnShare.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openShareModal(lesson);
+              });
+
+              tools.append(btnShare, btnRen, btnMove, btnDel);
               foot.append(openHint, tools);
               card.appendChild(foot);
               grid.appendChild(card);
@@ -8484,13 +10151,20 @@ ${boardJson}
           state.steps = [];
           state.currentIndex = 0;
           state.direction = 'jump';
+          state.lessonPromptConfig.topic = '';
+          state.lessonPromptConfig.notes = '';
+          if (el.lpPreviewWrap) el.lpPreviewWrap.classList.remove('is-open');
+          syncLessonPromptStudioUI();
           resetView();
           syncLessonSelect();
           syncLibraryUI();
           syncAllUI();
           closeFoldersView();
           closeDrawer();
-          showToast('صفحه خالی برای درس جدید باز شد');
+          setTimeout(() => {
+            if (el.lpTopic) el.lpTopic.focus();
+          }, 60);
+          showToast('صفحه تنظیمات درس جدید باز شد');
         }
 
         function exportLibraryJSON() {
@@ -8748,6 +10422,37 @@ ${boardJson}
         /* ------------------------------------------------------------------
            P. EVENT WIRING
            ------------------------------------------------------------------ */
+        if (el.btnShareLesson) el.btnShareLesson.addEventListener('click', () => openShareModal());
+        if (el.btnCloseShare) el.btnCloseShare.addEventListener('click', closeShareModal);
+        if (el.btnDoneShare) el.btnDoneShare.addEventListener('click', closeShareModal);
+        if (el.btnCopyShareLink) el.btnCopyShareLink.addEventListener('click', copyShareLink);
+        if (el.shareIncludeStep) el.shareIncludeStep.addEventListener('change', refreshShareLink);
+        if (el.btnShareDownloadJson) {
+          el.btnShareDownloadJson.addEventListener('click', () => {
+            if (!shareTargetPayload) return;
+            const backupData = {
+              version: 1,
+              type: 'ai-professor-whiteboard-backup',
+              title: shareTargetPayload.title,
+              steps: shareTargetPayload.steps,
+              currentIndex: el.shareIncludeStep?.checked ? shareTargetPayload.currentIndex : 0,
+              theme: shareTargetPayload.theme || state.theme,
+              exportedAt: new Date().toISOString(),
+            };
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json;charset=utf-8' });
+            triggerDownload(blob, `whiteboard-lesson-${Date.now()}.json`);
+            showToast('فایل JSON درس ذخیره شد');
+          });
+        }
+        if (el.shareModal) {
+          el.shareModal.addEventListener('click', (e) => {
+            if (e.target === el.shareModal) closeShareModal();
+          });
+        }
+        window.addEventListener('hashchange', () => {
+          loadSharedLessonFromHash();
+        });
+
         if (el.btnSettings) el.btnSettings.addEventListener('click', openSettingsModal);
         if (el.btnCloseSettings) el.btnCloseSettings.addEventListener('click', closeSettingsModal);
         if (el.btnDoneSettings) el.btnDoneSettings.addEventListener('click', closeSettingsModal);
@@ -8804,9 +10509,130 @@ ${boardJson}
         if (el.btnBlankImport) {
           el.btnBlankImport.addEventListener('click', () => openImportModal('new'));
         }
-        if (el.btnBlankBridge) {
-          el.btnBlankBridge.addEventListener('click', () => openDrawer('bridge'));
+
+        // New Lesson Prompt Studio listeners (all live-synced + instant clean copy)
+        const copyBlankStudioPrompt = () => {
+          const promptText = buildInitialSystemPrompt(state.lessonPromptConfig.lang, state.lessonPromptConfig);
+          if (el.lpPreviewWrap && el.lpPreviewTextarea) {
+            el.lpPreviewWrap.classList.add('is-open');
+            el.lpPreviewTextarea.value = promptText;
+            el.lpPreviewTextarea.focus();
+            el.lpPreviewTextarea.select();
+            el.lpPreviewTextarea.setSelectionRange(0, promptText.length);
+          }
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (_) {
+            copied = false;
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(promptText).catch(() => {});
+          }
+          if (el.lpPreviewStatus) {
+            el.lpPreviewStatus.textContent = copied
+              ? 'پرامپت آماده درس جدید کپی شد!'
+              : 'پرامپت انتخاب شد — کلید Ctrl+C را بزنید';
+          }
+          showToast(copied ? 'پرامپت درس جدید در حافظه کپی شد' : 'پرامپت آماده است — با Ctrl+C کپی کنید');
+        };
+
+        if (el.btnBlankCopyPrompt) el.btnBlankCopyPrompt.addEventListener('click', copyBlankStudioPrompt);
+        if (el.btnBlankTogglePreview) {
+          el.btnBlankTogglePreview.addEventListener('click', () => {
+            if (!el.lpPreviewWrap || !el.lpPreviewTextarea) return;
+            const willOpen = !el.lpPreviewWrap.classList.contains('is-open');
+            el.lpPreviewWrap.classList.toggle('is-open', willOpen);
+            if (willOpen) {
+              el.lpPreviewTextarea.value = buildInitialSystemPrompt(state.lessonPromptConfig.lang, state.lessonPromptConfig);
+              if (el.lpPreviewStatus) el.lpPreviewStatus.textContent = 'پیش‌نمایش پرامپت آماده';
+            }
+          });
         }
+        if (el.btnLpClosePreview) {
+          el.btnLpClosePreview.addEventListener('click', () => {
+            if (el.lpPreviewWrap) el.lpPreviewWrap.classList.remove('is-open');
+          });
+        }
+        if (el.btnBlankResetDefaults) {
+          el.btnBlankResetDefaults.addEventListener('click', () => {
+            state.lessonPromptConfig = { ...DEFAULT_LESSON_PROMPT_CONFIG };
+            state.promptLang = state.lessonPromptConfig.lang;
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+            showToast('تنظیمات به حالت پیش‌فرض بازنشانی شد');
+          });
+        }
+        if (el.lpTopic) {
+          el.lpTopic.addEventListener('input', () => {
+            state.lessonPromptConfig.topic = el.lpTopic.value;
+            if (el.lpPreviewWrap?.classList.contains('is-open') && el.lpPreviewTextarea) {
+              el.lpPreviewTextarea.value = buildInitialSystemPrompt(state.lessonPromptConfig.lang, state.lessonPromptConfig);
+            }
+          });
+        }
+        if (el.lpNotes) {
+          el.lpNotes.addEventListener('input', () => {
+            state.lessonPromptConfig.notes = el.lpNotes.value;
+            if (el.lpPreviewWrap?.classList.contains('is-open') && el.lpPreviewTextarea) {
+              el.lpPreviewTextarea.value = buildInitialSystemPrompt(state.lessonPromptConfig.lang, state.lessonPromptConfig);
+            }
+          });
+        }
+        if (el.lpCount) {
+          el.lpCount.addEventListener('change', () => {
+            const val = String(el.lpCount.value || 'auto');
+            state.lessonPromptConfig.stepCount = STEP_COUNT_VALUES.includes(val) ? val : 'auto';
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        }
+        if (el.lpLevel) {
+          el.lpLevel.addEventListener('change', () => {
+            state.lessonPromptConfig.level = el.lpLevel.value;
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        }
+        [
+          ['lpIncludeExamples', 'includeExamples'],
+          ['lpIncludeFormulas', 'includeFormulas'],
+          ['lpIncludeImages', 'includeImages'],
+          ['lpIncludeAsk', 'includeAsk'],
+          ['lpIncludeCharts', 'includeCharts'],
+        ].forEach(([refKey, cfgKey]) => {
+          if (el[refKey]) {
+            el[refKey].addEventListener('change', () => {
+              state.lessonPromptConfig[cfgKey] = Boolean(el[refKey].checked);
+              saveLessonPromptConfig();
+              syncLessonPromptStudioUI();
+            });
+          }
+        });
+        document.querySelectorAll('[data-lp-style]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.lessonPromptConfig.style = btn.getAttribute('data-lp-style') === 'slide' ? 'slide' : 'board';
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        });
+        document.querySelectorAll('[data-lp-step-size]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-lp-step-size');
+            state.lessonPromptConfig.stepSize = STEP_SIZE_LEVELS.includes(val) ? val : 'medium';
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        });
+        document.querySelectorAll('[data-lp-lang]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const langVal = btn.getAttribute('data-lp-lang') === 'en' ? 'en' : 'fa';
+            state.lessonPromptConfig.lang = langVal;
+            state.promptLang = langVal;
+            saveLessonPromptConfig();
+            syncLessonPromptStudioUI();
+          });
+        });
 
         el.btnSaveLessonTopbar.addEventListener('click', () => {
           if (state.steps.length === 0) {
@@ -8878,7 +10704,13 @@ ${boardJson}
 
         el.btnNext.addEventListener('click', () => {
           pauseAutoPlay();
-          goToStep(state.currentIndex + 1);
+          if (state.steps.length === 0) return;
+          if (state.currentIndex >= state.steps.length - 1) {
+            openDrawer('bridge');
+            setTimeout(() => el.studentReplyInput.focus(), 160);
+          } else {
+            goToStep(state.currentIndex + 1);
+          }
         });
 
         el.btnPlay.addEventListener('click', () => {
@@ -8903,20 +10735,26 @@ ${boardJson}
         });
 
         el.btnContinueAsk.addEventListener('click', () => {
-          if (state.currentIndex < state.steps.length - 1) goToStep(state.currentIndex + 1);
-          else openImportModal('append');
+          if (state.currentIndex < state.steps.length - 1) {
+            goToStep(state.currentIndex + 1);
+          } else {
+            openDrawer('bridge');
+            setTimeout(() => el.studentReplyInput.focus(), 160);
+          }
         });
 
         el.promptLangFa.addEventListener('click', () => {
           state.promptLang = 'fa';
-          el.promptLangFa.classList.add('is-active');
-          el.promptLangEn.classList.remove('is-active');
+          state.lessonPromptConfig.lang = 'fa';
+          saveLessonPromptConfig();
+          syncLessonPromptStudioUI();
         });
 
         el.promptLangEn.addEventListener('click', () => {
           state.promptLang = 'en';
-          el.promptLangEn.classList.add('is-active');
-          el.promptLangFa.classList.remove('is-active');
+          state.lessonPromptConfig.lang = 'en';
+          saveLessonPromptConfig();
+          syncLessonPromptStudioUI();
         });
 
         el.btnCopySystem.addEventListener('click', () => {
@@ -9009,7 +10847,8 @@ ${boardJson}
         // Keyboard shortcuts (RTL intuitive: ArrowLeft = Next, ArrowRight = Previous, Space = Play/Pause)
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            if (el.settingsModal && el.settingsModal.classList.contains('is-open')) closeSettingsModal();
+            if (el.shareModal && el.shareModal.classList.contains('is-open')) closeShareModal();
+            else if (el.settingsModal && el.settingsModal.classList.contains('is-open')) closeSettingsModal();
             else if (el.importModal.classList.contains('is-open')) closeImportModal();
             else if (el.fvActionModal.classList.contains('is-open')) closeFvModal();
             else if (el.foldersView.classList.contains('is-open')) closeFoldersView();
@@ -9019,6 +10858,7 @@ ${boardJson}
           const tag = document.activeElement?.tagName;
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
           if (
+            (el.shareModal && el.shareModal.classList.contains('is-open')) ||
             (el.settingsModal && el.settingsModal.classList.contains('is-open')) ||
             el.importModal.classList.contains('is-open') ||
             el.fvActionModal.classList.contains('is-open') ||
@@ -9030,7 +10870,12 @@ ${boardJson}
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
             pauseAutoPlay();
-            goToStep(state.currentIndex + 1);
+            if (state.steps.length > 0 && state.currentIndex >= state.steps.length - 1) {
+              openDrawer('bridge');
+              setTimeout(() => el.studentReplyInput.focus(), 160);
+            } else {
+              goToStep(state.currentIndex + 1);
+            }
           } else if (e.key === 'ArrowRight') {
             e.preventDefault();
             pauseAutoPlay();
@@ -9061,8 +10906,12 @@ ${boardJson}
         applyTheme(state.theme);
         syncLessonSelect();
         syncLibraryUI();
+        syncLessonPromptStudioUI();
         state.direction = bootLesson ? 'jump' : 'forward';
         syncAllUI();
+        if (String(window.location.hash || '').startsWith('#lesson=')) {
+          loadSharedLessonFromHash();
+        }
 
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(() => {
